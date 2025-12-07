@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Safety Awareness Quiz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Momo+Trust+Display&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #FFFFFF;
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background 0.3s ease;
+        }
+
+        body.intro-bg {
+            background: url('1.png') no-repeat center 120px;
+            background-size: 600px auto;
+            background-color: #FFFFFF;
+        }
+
+        body.bg-general {
+            background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
+        }
+
+        body.bg-banking {
+            background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+        }
+
+        body.bg-job {
+            background: linear-gradient(135deg, #F3E5F5 0%, #E1BEE7 100%);
+        }
+
+        body.bg-romance {
+            background: linear-gradient(135deg, #FCE4EC 0%, #F8BBD0 100%);
+        }
+
+        body.bg-communication {
+            background: linear-gradient(135deg, #E0F2F1 0%, #B2DFDB 100%);
+        }
+
+        body.bg-result {
+            background: linear-gradient(135deg, #FFF9C4 0%, #FFF59D 100%);
+        }
+
+        .container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .header {
+            background: white;
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-text {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: #1976D2;
+        }
+
+        .logo-text span {
+            color: #64B5F6;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: #1976D2;
+        }
+
+        .nav-link.active {
+            color: #1976D2;
+            font-weight: 600;
+        }
+
+        /* Language Selector Styles */
+        .language-selector {
+            position: relative;
+            display: inline-block;
+        }
+
+        .language-btn {
+            background: #f0f0f0;
+            border: 2px solid #e0e0e0;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .language-btn:hover {
+            background: #e0e0e0;
+            border-color: #1976D2;
+        }
+
+        .language-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 8px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: none;
+            min-width: 160px;
+            z-index: 1001;
+        }
+
+        .language-dropdown.active {
+            display: block;
+        }
+
+        .language-option {
+            padding: 12px 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .language-option:hover {
+            background: #f0f0f0;
+        }
+
+        .language-option.selected {
+            background: #e3f2fd;
+            color: #1976D2;
+            font-weight: 600;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 80px 40px 100px 40px;
+            position: relative;
+            max-width: 1440px;
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+      
+        .main-content.intro {
+            align-items: center;
+            width: 650px;
+        }
+
+        .main-content.with-image {
+            align-items: flex-end;
+            padding-left: 450px;
+        }
+
+        .intro-section {
+            text-align: center;
+            margin-top: 0px;
+            margin-bottom: 40px;
+        }
+
+        .intro-section h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            color: #5B7FB8;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            color: #2A3E73;
+        }
+
+        .intro-section p {
+            font-size: 1.2em;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .quiz-mascot {
+            position: fixed;
+            left: 100px;
+            top: 50%;
+            transform: translateY(-50%);
+            width:700px;
+            height: auto;
+            z-index: 500;
+            display: none;
+        }
+
+        .quiz-mascot.active {
+            display: block;
+        }
+
+        .category-display {
+            display: none;
+            width: 100%;
+            max-width: 900px;
+            margin-top: 20px;
+        }
+
+        .category-display.active {
+            display: block;
+        }
+
+        .category-header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .category-title {
+            font-family: 'Poppins';
+            font-size: 2em;
+            font-weight: 600;
+            color: #2A3E73;
+            letter-spacing: 0.5px;
+        }
+
+        .question-item {
+            background: white;
+            padding: 30px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .question-text {
+            font-size: 1.1em;
+            color: #2C3E50;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .options-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .label-left {
+            color: #4CAF50;
+            font-weight: 600;
+            font-size: 1em;
+        }
+
+        .label-right {
+            color: #F44336;
+            font-weight: 600;
+            font-size: 1em;
+        }
+
+        .options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            flex: 1;
+        }
+
+        .option input[type="radio"] {
+            appearance: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 3px solid #4CAF50;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .option:nth-child(1) input[type="radio"] {
+            border-color: #4CAF50;
+            width: 55px;
+            height: 55px;
+        }
+
+        .option:nth-child(2) input[type="radio"] {
+            border-color: #8BC34A;
+            width: 48px;
+            height: 48px;
+        }
+
+        .option:nth-child(3) input[type="radio"] {
+            border-color: #FFC107;
+            width: 42px;
+            height: 42px;
+        }
+
+        .option:nth-child(4) input[type="radio"] {
+            border-color: #FF9800;
+            width: 48px;
+            height: 48px;
+        }
+
+        .option:nth-child(5) input[type="radio"] {
+            border-color: #F44336;
+            width: 55px;
+            height: 55px;
+        }
+
+        .option input[type="radio"]:checked {
+            background-color: #4CAF50;
+        }
+
+        .option:nth-child(1) input[type="radio"]:checked {
+            background-color: #4CAF50;
+        }
+
+        .option:nth-child(2) input[type="radio"]:checked {
+            background-color: #8BC34A;
+        }
+
+        .option:nth-child(3) input[type="radio"]:checked {
+            background-color: #FFC107;
+        }
+
+        .option:nth-child(4) input[type="radio"]:checked {
+            background-color: #FF9800;
+        }
+
+        .option:nth-child(5) input[type="radio"]:checked {
+            background-color: #F44336;
+        }
+
+        .option input[type="radio"]:checked::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .nav-icons {
+            position: fixed;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            transform: translateY(-50%);
+            z-index: 2000;
+            pointer-events: none;
+        }
+
+        .nav-btn {
+            width: 40px;
+            height: 40px;
+            background-color: #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+            padding: 8px;
+            object-fit: contain;
+            pointer-events: auto;
+        }
+
+        .nav-btn.prev {
+            position: fixed;
+            top: 50%;
+            left: 30px;
+            transform: translateY(-50%);
+        }
+
+        .nav-btn.next {
+            position: fixed;
+            top: 50%;
+            right: 30px;
+            transform: translateY(-50%);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
+            background-color: #f3f3f3;
+        }
+
+        .result-container {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            width: 1000px;
+            margin: 80px 0;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .result-container.active {
+            display: block;
+        }
+
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 30px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+            font-weight: bold;
+            color: white;
+            background: white;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+        }
+
+        .score-percentage {
+            color: #2C3E50;
+        }
+
+        .risk-level {
+            font-size: 1.5em;
+            padding: 15px 35px;
+            border-radius: 50px;
+            display: inline-block;
+            margin: 20px 0;
+            font-weight: 600;
+        }
+
+        .interpretation {
+            font-size: 1.15em;
+            color: #2C3E50;
+            margin: 25px 0;
+            line-height: 1.7;
+            background: #F5F5F5;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .category-breakdown {
+            margin-top: 40px;
+            text-align: left;
+        }
+
+        .category-breakdown h3 {
+            font-size: 1.6em;
+            margin-bottom: 20px;
+            color: #2C3E50;
+        }
+
+        .category-score {
+            background: #F5F5F5;
+            padding: 15px 20px;
+            margin-bottom: 12px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .category-name {
+            font-weight: 600;
+            color: #2C3E50;
+        }
+
+        .category-percentage {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #5B7FB8;
+        }
+
+        .btn {
+            padding: 15px 45px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .btn-start {
+            background: #5B7FB8;
+            color: white;
+            padding: 18px 50px;
+            font-size: 1.2em;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+        }
+
+        .intro {
+            width: 600px;
+            height: auto;
+            display: center;
+            padding-top: 50px;
+        }
+
+        @media (max-width: 1200px) {
+            .main-content.with-image {
+                padding-left: 350px;
+            }
+
+            .quiz-mascot {
+                width: 280px;
+                left: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 15px 20px;
+            }
+
+            .nav-menu {
+                gap: 15px;
+                font-size: 0.9em;
+            }
+
+            body.intro-bg {
+                background-size: 400px auto;
+                background-position: center 100px;
+            }
+
+            .intro-section {
+                margin-top: 420px;
+            }
+
+            .intro-section h1 {
+                font-size: 1.8em;
+            }
+
+            .main-content {
+                padding: 80px 20px 100px 20px;
+            }
+
+            .main-content.with-image {
+                padding-left: 20px;
+                align-items: center;
+            }
+
+            .quiz-mascot {
+                display: none !important;
+            }
+
+            .category-display {
+                max-width: 100%;
+            }
+
+            .language-dropdown {
+                right: auto;
+                left: 0;
+            }
+        }
+    </style>
+</head>
+<body class="intro-bg">
+    <div class="container">
+        <div class="header">
+            <div class="logo-section">
+                <div class="logo-text" onclick="window.location.href='index.html'">
+                    Cyber<span>Shield</span>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <a href="home.html" class="nav-link active" data-translate="nav_quiz">Awareness Quiz</a>
+                <a href="detect.html" class="nav-link" data-translate="nav_checker">Scam Checker</a>
+                
+                <!-- Language Selector -->
+                <div class="language-selector">
+                    <button class="language-btn" onclick="toggleLanguageDropdown()">
+                        <span id="currentLangFlag">🇬🇧</span>
+                        <span id="currentLangName">EN</span>
+                        <span>▼</span>
+                    </button>
+                    <div class="language-dropdown" id="languageDropdown">
+                        <div class="language-option" onclick="changeLanguage('en')">
+                            <span>🇬🇧</span>
+                            <span>English</span>
+                        </div>
+                        <div class="language-option" onclick="changeLanguage('th')">
+                            <span>🇹🇭</span>
+                            <span>ไทย</span>
+                        </div>
+                        <div class="language-option" onclick="changeLanguage('my')">
+                            <span>🇲🇲</span>
+                            <span>မြန်မာ</span>
+                        </div>
+                        <div class="language-option" onclick="changeLanguage('zh')">
+                            <span>🇨🇳</span>
+                            <span>中文</span>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+
+        <!-- Mascot images for each category -->
+        <img src="image/9.png" alt="General Safety" class="quiz-mascot" id="mascot-0">
+        <img src="image/3.png" alt="Banking Safety" class="quiz-mascot" id="mascot-1">
+        <img src="image/4.png" alt="Job Safety" class="quiz-mascot" id="mascot-2">
+        <img src="image/5.png" alt="Romance Safety" class="quiz-mascot" id="mascot-3">
+        <img src="image/6.png" alt="Communication Safety" class="quiz-mascot" id="mascot-4">
+
+        <div class="main-content intro" id="mainContent">
+            <div class="intro-section" id="introSection">
+                <img src="image/1.1.png" alt="intro" class="intro">
+                <h1 data-translate="intro_title">How vulnerable are you to online scams and frauds?</h1>
+                <p data-translate="intro_subtitle">Check you safety score level</p>
+                <button class="btn btn-start" onclick="startQuiz()" data-translate="btn_start">Check Now</button>
+            </div>
+
+            <div id="quizCategories"></div>
+
+            <div class="result-container" id="resultContainer">
+                <h2 style="color: #2C3E50; font-size: 2.5em; margin-bottom: 20px;" data-translate="result_title">Your Digital Safety Score</h2>
+                <div class="score-circle" id="scoreCircle">
+                    <span class="score-percentage" id="scorePercentage">0%</span>
+                </div>
+                <div class="risk-level" id="riskLevel"></div>
+                <div class="interpretation" id="interpretation"></div>
+                
+                <div class="category-breakdown">
+                    <h3 data-translate="result_breakdown">📊 Category Breakdown</h3>
+                    <div id="categoryScores"></div>
+                </div>
+
+                <button class="btn btn-start" onclick="restartQuiz()" style="margin-top: 30px;" data-translate="btn_retake">
+                    🔄 Retake Quiz
+                </button>
+            </div>
+        </div>
+
+        <div class="nav-icons" id="footer" style="display: none;">
+            <img src="image/arrow_left.png" alt="Previous" class="nav-btn prev" id="prevBtn" onclick="previousCategory()">
+            <img src="image/arrow_right.png" alt="Next" class="nav-btn next" id="nextBtn" onclick="nextCategory()">
+        </div>
+    </div>
+
+    <script>
+        // ===== LANGUAGE SYSTEM =====
+        const translations = {
+            en: {
+                nav_quiz: "Awareness Quiz",
+                nav_checker: "Scam Checker",
+                intro_title: "How vulnerable are you to online scams and frauds?",
+                intro_subtitle: "Check your safety score level",
+                btn_start: "Check Now",
+                label_agree: "Strongly Agree",
+                label_disagree: "Strongly Disagree",
+                result_title: "Your Digital Safety Score",
+                result_breakdown: "📊 Category Breakdown",
+                btn_retake: "🔄 Retake Quiz",
+                alert_complete: "Please answer all questions before continuing.",
+                
+                // Risk levels
+                risk_low: "✅ Low Risk - Excellent Awareness",
+                risk_moderate: "⚠️ Moderate Risk - Good Foundation",
+                risk_high: "⚠️ High Risk - Needs Improvement",
+                risk_critical: "🚨 Critical Risk - Urgent Action Needed",
+                
+                // Interpretations
+                interp_low: "Outstanding! You demonstrate strong digital safety awareness. Continue practicing these safe online habits and stay vigilant against new scam tactics.",
+                interp_moderate: "Good progress! You have a decent foundation in digital safety, but there are some areas that need improvement. Review the categories where you scored lower and learn more about protecting yourself online.",
+                interp_high: "You have significant vulnerabilities that could make you a target for scammers. It's important to educate yourself about digital scams and implement better safety practices immediately.",
+                interp_critical: "Critical attention required! You are at very high risk of falling victim to online scams. Please prioritize learning about digital safety and implementing protective measures right away.",
+                
+                // Categories
+                cat_general: "General Digital Safety Awareness",
+                cat_banking: "Digital Payment & Banking Scams",
+                cat_job: "Fake Job & Employment Scams",
+                cat_romance: "Romance & Relationship Scams",
+                cat_communication: "Communication Channels & Scam Awareness"
+            },
+            th: {
+                nav_quiz: "แบบทดสอบความตระหนักรู้",
+                nav_checker: "ตรวจสอบการหลอกลวง",
+                intro_title: "คุณเสี่ยงต่อการถูกหลอกลวงออนไลน์มากแค่ไหน?",
+                intro_subtitle: "ตรวจสอบระดับคะแนนความปลอดภัยของคุณ",
+                btn_start: "ตรวจสอบเลย",
+                label_agree: "เห็นด้วยอย่างยิ่ง",
+                label_disagree: "ไม่เห็นด้วยอย่างยิ่ง",
+                result_title: "คะแนนความปลอดภัยดิจิทัลของคุณ",
+                result_breakdown: "📊 รายละเอียดตามหมวดหมู่",
+                btn_retake: "🔄 ทำแบบทดสอบอีกครั้ง",
+                alert_complete: "กรุณาตอบคำถามทุกข้อก่อนดำเนินการต่อ",
+                
+                risk_low: "✅ ความเสี่ยงต่ำ - ตระหนักรู้ดีเยี่ยม",
+                risk_moderate: "⚠️ ความเสี่ยงปานกลาง - มีพื้นฐานดี",
+                risk_high: "⚠️ ความเสี่ยงสูง - ต้องปรับปรุง",
+                risk_critical: "🚨 ความเสี่ยงวิกฤต - ต้องดำเนินการด่วน",
+                
+                interp_low: "ยอดเยี่ยม! คุณมีความตระหนักรู้ด้านความปลอดภัยดิจิทัลที่แข็งแกร่ง ทำต่อไปและระมัดระวังกลโกงรูปแบบใหม่ๆ",
+                interp_moderate: "ดีมาก! คุณมีพื้นฐานด้านความปลอดภัยดิจิทัลที่ดี แต่ยังมีบางด้านที่ต้องปรับปรุง ทบทวนหมวดหมู่ที่คุณได้คะแนนต่ำและเรียนรู้เพิ่มเติม",
+                interp_high: "คุณมีช่องโหว่ที่อาจทำให้เป็นเป้าหมายของมิจฉาชีพ สำคัญมากที่จะต้องศึกษาเกี่ยวกับการหลอกลวงและปรับปรุงความปลอดภัยทันที",
+                interp_critical: "ต้องให้ความสนใจเร่งด่วน! คุณมีความเสี่ยงสูงมากที่จะตกเป็นเหยื่อ กรุณาให้ความสำคัญกับการเรียนรู้ความปลอดภัยดิจิทัลและป้องกันตัวเองโดยด่วน",
+                
+                cat_general: "ความตระหนักรู้ความปลอดภัยดิจิทัลทั่วไป",
+                cat_banking: "การหลอกลวงการเงินและธนาคาร",
+                cat_job: "การหลอกลวงงานและการจ้างงาน",
+                cat_romance: "การหลอกลวงความรักและความสัมพันธ์",
+                cat_communication: "ช่องทางการสื่อสารและการตระหนักรู้การหลอกลวง"
+            },
+            my: {
+                nav_quiz: "သတိပြုမှုစမ်းသပ်ခြင်း",
+                nav_checker: "လှည့်ဖြားမှုစစ်ဆေးရေး",
+                intro_title: "သင်သည် အွန်လိုင်းလှည့်ဖြားမှုများကို မည်မျှခံရနိုင်သနည်း?",
+                intro_subtitle: "သင့်လုံခြုံရေးရမှတ်အဆင့်ကို စစ်ဆေးပါ",
+                btn_start: "ယခုစစ်ဆေးပါ",
+                label_agree: "အပြည့်အဝသဘောတူသည်",
+                label_disagree: "အပြည့်အဝသဘောမတူ",
+                result_title: "သင့်ဒစ်ဂျစ်တယ်လုံခြုံရေးရမှတ်",
+                result_breakdown: "📊 အမျိုးအစားအလိုက် ခွဲခြမ်းစိတ်ဖြာမှု",
+                btn_retake: "🔄 ထပ်မံစစ်ဆေးရန်",
+                alert_complete: "ဆက်လက်လုပ်ဆောင်ခြင်းမပြုမီ မေးခွန်းအားလုံးကို ဖြေဆိုပေးပါ။",
+                
+                risk_low: "✅ အန္တရာယ်နည်းသည် - အသိပညာအရမ်းကောင်းသည်",
+                risk_moderate: "⚠️ အန္တရာယ်အတန်အသင့် - အခြေခံကောင်းသည်",
+                risk_high: "⚠️ အန္တရာယ်မြင့်သည် - တိုးတက်ရန်လိုသည်",
+                risk_critical: "🚨 အန္တရာယ်ပြင်းထန် - အရေးပေါ်ဆောင်ရွက်ရန်",
+                
+                interp_low: "အလွန်ကောင်းမွန်! သင့်တွင် ဒစ်ဂျစ်တယ်လုံခြုံရေးအသိပညာ ခိုင်မာသည်။ ဆက်လက်လိုက်နာပြီး လှည့်ဖြားမှုနည်းလမ်းအသစ်များကို သတိထားပါ။",
+                interp_moderate: "ကောင်းသည်! သင့်တွင် ဒစ်ဂျစ်တယ်လုံခြုံရေးအခြေခံ သင့်တင့်သည်။ သို့သော် တိုးတက်ရမည့်နေရာများရှိသည်။ ရမှတ်နည်းသောအပိုင်းများကို ပြန်လည်သုံးသပ်ပါ။",
+                interp_high: "သင့်တွင် အားနည်းချက်များရှိပြီး လှည့်ဖြားသူများ၏ပစ်မှတ်ဖြစ်နိုင်သည်။ ဒစ်ဂျစ်တယ်လှည့်ဖြားမှုများအကြောင်း လေ့လာပြီး လုံခြုံရေးကို ချက်ချင်းတိုးမြှင့်ပါ။",
+                interp_critical: "အရေးပေါ်အာရုံစိုက်ရန်လိုအပ်! သင်သည် အွန်လိုင်းလှည့်ဖြားမှု၏ သားကောင်ဖြစ်နိုင်ခြေ အလွန်မြင့်သည်။ ဒစ်ဂျစ်တယ်လုံခြုံရေးကို ဦးစားပေး လေ့လာကာ ချက်ချင်းကာကွယ်ပါ။",
+                
+                cat_general: "ယေဘုယျဒစ်ဂျစ်တယ်လုံခြုံရေးအသိပညာ",
+                cat_banking: "ဒစ်ဂျစ်တယ်ငွေပေးချေမှုနှင့် ဘဏ်လှည့်ဖြားမှု",
+                cat_job: "အတုအလိုက်အလုပ်နှင့် အလုပ်ခန့်ခြင်းလှည့်ဖြားမှု",
+                cat_romance: "အချစ်ရေးနှင့် ဆက်ဆံရေးလှည့်ဖြားမှု",
+                cat_communication: "ဆက်သွယ်ရေးလမ်းကြောင်းများနှင့် လှည့်ဖြားမှုအသိပညာ"
+            },
+            zh: {
+                nav_quiz: "安全意识测验",
+                nav_checker: "诈骗检测",
+                intro_title: "您对网络诈骗的脆弱程度如何？",
+                intro_subtitle: "检查您的安全评分等级",
+                btn_start: "立即检查",
+                label_agree: "非常同意",
+                label_disagree: "非常不同意",
+                result_title: "您的数字安全评分",
+                result_breakdown: "📊 分类明细",
+                btn_retake: "🔄 重新测验",
+                alert_complete: "请先回答所有问题再继续。",
+                
+                risk_low: "✅ 低风险 - 安全意识优秀",
+                risk_moderate: "⚠️ 中等风险 - 基础良好",
+                risk_high: "⚠️ 高风险 - 需要改进",
+                risk_critical: "🚨 严重风险 - 需紧急行动",
+                
+                interp_low: "优秀！您具有强大的数字安全意识。请继续保持这些安全的在线习惯，并对新的诈骗策略保持警惕。",
+                interp_moderate: "进步不错！您具有良好的数字安全基础，但仍有一些需要改进的地方。请查看您得分较低的类别，并学习更多有关保护自己的知识。",
+                interp_high: "您存在重大漏洞，可能成为诈骗者的目标。重要的是要了解数字诈骗并立即实施更好的安全措施。",
+                interp_critical: "需要紧急关注！您面临极高的网络诈骗风险。请优先学习数字安全知识并立即采取保护措施。",
+                
+                cat_general: "一般数字安全意识",
+                cat_banking: "数字支付与银行诈骗",
+                cat_job: "虚假工作与就业诈骗",
+                cat_romance: "恋爱与关系诈骗",
+                cat_communication: "通讯渠道与诈骗意识"
+            }
+        };
+
+        const quizDataTranslations = {
+            en: {
+                questions: [
+                    // Category 1: General Digital Safety
+                    "You always check the sender's email address or phone number before clicking any link.",
+                    "When you receive urgent messages asking you to act immediately, you take time to verify them first.",
+                    "You know that banks and government offices never ask for your password or OTP code (one-time password).",
+                    "It's okay to use the same password for multiple accounts if it's easy to remember.",
+                    "You regularly update your phone apps and operating system for security.",
+                    "If a website looks professional, you trust it's safe to enter your personal information.",
+                    "You have heard of real-life scam stories and learned lessons from them.",
+                    
+                    // Category 2: Banking
+                    "You never share your OTP or PIN with anyone, even if they claim to be from your bank.",
+                    "You always check that website URLs are correct before entering payment information.",
+                    "You believe all QR codes are safe to scan since they're just images.",
+                    "You check your bank transaction history at least once a week for suspicious activity.",
+                    "If you receive a bank refund notification you weren't expecting, you click the link to claim it immediately.",
+                    "If someone from your \"bank\" asks you to download remote access apps to solve some issues, you would install.",
+                    
+                    // Category 3: Job Scams
+                    "You are suspicious of job offers that promise very high pay for minimal work.",
+                    "You research a company's website and reviews before accepting any job offer.",
+                    "It's normal for companies to ask for training fees or registration costs before you start working.",
+                    "You would share your ID card and bank details with any recruiter who contacts you online.",
+                    "You verify recruiters by checking the company's official LinkedIn or website before responding.",
+                    "You know that fake job scams often target students and job seekers through messaging apps.",
+                    "You check if remote job platforms have legitimate licenses and customer reviews.",
+                    
+                    // Category 4: Romance
+                    "You understand that people online can use stolen photos or fake identities.",
+                    "If someone you met online asks for money, it's okay to send it if they have a good reason.",
+                    "You know that romance scammers often claim to work overseas or in difficult-to-verify locations.",
+                    "If someone makes you feel guilty for not helping them financially, you recognize this as manipulation.",
+                    "You would report or block anyone who pressures you for money, even if conversations seemed nice before.",
+                    
+                    // Category 5: Communication
+                    "You know that scams can happen through social media, email, phone calls, SMS, and messaging apps.",
+                    "You always click on promotional links from Facebook or TikTok since they're from big platforms.",
+                    "You feel comfortable downloading files or attachments from people you don't know well.",
+                    "You know that scammers can impersonate police, embassy staff, or government officials in phone calls.",
+                    "You believe reporting scams to authorities or platforms helps protect other people."
+                ]
+            },
+            th: {
+                questions: [
+                    "คุณตรวจสอบอีเมลหรือหมายเลขโทรศัพท์ของผู้ส่งก่อนคลิกลิงก์เสมอ",
+                    "เมื่อได้รับข้อความเร่งด่วนให้ดำเนินการทันที คุณจะใช้เวลาตรวจสอบก่อน",
+                    "คุณทราบว่าธนาคารและหน่วยงานรัฐไม่เคยขอรหัสผ่านหรือ OTP",
+                    "ใช้รหัสผ่านเดียวกันสำหรับหลายบัญชีก็ไม่เป็นไรถ้าจำง่าย",
+                    "คุณอัปเดตแอปและระบบปฏิบัติการเป็นประจำเพื่อความปลอดภัย",
+                    "ถ้าเว็บไซต์ดูเป็นมืออาชีพ คุณเชื่อว่าปลอดภัยที่จะกรอกข้อมูลส่วนตัว",
+                    "คุณเคยได้ยินเรื่องราวการหลอกลวงจริงและเรียนรู้บทเรียนจากนั้น",
+                    
+                    "คุณไม่แชร์ OTP หรือ PIN กับใครแม้จะอ้างว่ามาจากธนาคาร",
+                    "คุณตรวจสอบ URL ของเว็บไซต์ก่อนกรอกข้อมูลการชำระเงินเสมอ",
+                    "คุณเชื่อว่า QR code ทั้งหมดปลอดภัยเพราะเป็นแค่รูปภาพ",
+                    "คุณตรวจสอบประวัติการทำธุรกรรมอย่างน้อยสัปดาห์ละครั้ง",
+                    "ถ้าได้รับแจ้งเตือนเงินคืนที่ไม่คาดคิด คุณจะคลิกลิงก์ทันที",
+                    "ถ้าคนจาก\"ธนาคาร\"ขอให้ดาวน์โหลดแอปควบคุมระยะไกล คุณจะติดตั้ง",
+                    
+                    "คุณสงสัยข้อเสนองานที่สัญญาค่าจ้างสูงแต่ทำงานน้อย",
+                    "คุณค้นคว้าเว็บไซต์และรีวิวของบริษัทก่อนรับงาน",
+                    "เป็นเรื่องปกติที่บริษัทขอค่าฝึกอบรมหรือค่าลงทะเบียนก่อนเริ่มงาน",
+                    "คุณจะแชร์บัตรประชาชนและข้อมูลธนาคารกับนายหน้าที่ติดต่อออนไลน์",
+                    "คุณตรวจสอบนายหน้าผ่าน LinkedIn หรือเว็บไซต์ทางการก่อนตอบกลับ",
+                    "คุณทราบว่างานปลอมมักกำหนดเป้าหมายนักเรียนผ่านแอปแชท",
+                    "คุณตรวจสอบว่าแพลตฟอร์มงานระยะไกลมีใบอนุญาตและรีวิว",
+                    
+                    "คุณเข้าใจว่าคนออนไลน์อาจใช้รูปขโมยหรือตัวตนปลอม",
+                    "ถ้าคนที่พบออนไลน์ขอเงิน ส่งให้ได้ถ้ามีเหตุผลดี",
+                    "คุณรู้ว่ามิจฉาชีพมักอ้างว่าทำงานต่างประเทศหรือสถานที่ตรวจสอบยาก",
+                    "ถ้าใครทำให้รู้สึกผิดที่ไม่ช่วยเหลือทางการเงิน คุณรู้ว่านี่คือการบังคับ",
+                    "คุณจะรายงานหรือบล็อกคนที่บีบบังคับขอเงิน แม้การสนทนาจะดูดีมาก่อน",
+                    
+                    "คุณรู้ว่าการหลอกลวงเกิดผ่าน social media อีเมล โทรศัพท์ SMS และแอปแชท",
+                    "คุณคลิกลิงก์โปรโมชันจาก Facebook หรือ TikTok เสมอเพราะมาจากแพลตฟอร์มใหญ่",
+                    "คุณสบายใจที่จะดาวน์โหลดไฟล์จากคนที่ไม่รู้จักดี",
+                    "คุณรู้ว่ามิจฉาชีพสามารถปลอมตัวเป็นตำรวจ เจ้าหน้าที่สถานทูต หรือเจ้าหน้าที่รัฐ",
+                    "คุณเชื่อว่าการรายงานการหลอกลวงช่วยปกป้องคนอื่น"
+                ]
+            },
+            my: {
+                questions: [
+                    "မည်သည့်လင့်ခ်ကိုမဆို နှိပ်ခြင်းမပြုမီ သင်သည် ပို့သူ၏အီးမေးလ်လိပ်စာ သို့မဟုတ် ဖုန်းနံပါတ်ကို အမြဲစစ်ဆေးသည်။",
+                    "ချက်ချင်းလုပ်ဆောင်ရန် တောင်းဆိုသော အရေးပေါ်မက်ဆေ့ခ်ျများကို လက်ခံရှိသောအခါ၊ သင်သည် ၎င်းတို့ကို အရင်စိစစ်ရန် အချိန်ယူသည်။",
+                    "ဘဏ်များနှင့် အစိုးရရုံးများသည် သင့်စကားဝှက် သို့မဟုတ် OTP ကုဒ်ကို ဘယ်တော့မှ မမေးကြောင်း သင်သိသည်။",
+                    "မှတ်ထားရလွယ်ပါက အကောင့်များစွာအတွက် စကားဝှက်တစ်ခုတည်းကို အသုံးပြုခြင်းသည် အဆင်ပြေသည်။",
+                    "လုံခြုံရေးအတွက် သင်သည် သင့်ဖုန်းအက်ပ်များနှင့် လည်ပတ်မှုစနစ်ကို ပုံမှန်အပ်ဒိတ်လုပ်သည်။",
+                    "ဝဘ်ဆိုဒ်တစ်ခုက ပရော်ဖက်ရှင်နယ်ပုံပန်းသဏ္ဍာန်ရှိပါက၊ သင့်ကိုယ်ရေးအချက်အလက်များ ထည့်သွင်းရန် ဘေးကင်းသည်ဟု သင်ယုံကြည်သည်။",
+                    "သင်သည် အစစ်အမှန် လှည့်ဖြားမှုဇာတ်လမ်းများကို ကြားဖူးပြီး ၎င်းတို့မှ သင်ခန်းစာများကို သင်ယူခဲ့သည်။",
+                    
+                    "သင့်ဘဏ်မှဖြစ်သည်ဟု အခိုင်အမာဆိုသော်လည်း သင်သည် OTP သို့မဟုတ် PIN ကို မည်သူ့ကိုမျှ မျှဝေခြင်းမပြုပါ။",
+                    "ငွေပေးချေမှုအချက်အလက်များ မထည့်သွင်းမီ ဝဘ်ဆိုဒ် URL များမှန်ကန်ကြောင်း သင်အမြဲစစ်ဆေးသည်။",
+                    "QR ကုဒ်များသည် ပုံများသာဖြစ်သောကြောင့် စကန်ဖတ်ရန် လုံခြုံသည်ဟု သင်ယုံကြည်သည်။",
+                    "သံသယဖြစ်ဖွယ် လုပ်ဆောင်ချက်များအတွက် သင်သည် သင့်ဘဏ်အရောင်းအ၀ယ်မှတ်တမ်းကို အနည်းဆုံး တစ်ပတ်တစ်ကြိမ် စစ်ဆေးသည်။",
+                    "မမျှော်လင့်ထားသော ဘဏ်ပြန်အမ်းငွေအကြောင်းကြားစာလက်ခံရပါက၊ ၎င်းကိုတောင်းခံရန် လင့်ခ်ကို ချက်ချင်းနှိပ်လိမ့်မည်။",
+                    "သင့်\"ဘဏ်\"မှ တစ်စုံတစ်ဦးက အကြောင်းကြောင်းများကို ဖြေရှင်းရန် remote access အက်ပ်များကို ဒေါင်းလုဒ်လုပ်ရန် တောင်းဆိုပါက၊ သင် install လုပ်လိမ့်မည်။",
+                    
+                    "အနည်းငယ်သော အလုပ်အတွက် အလွန်မြင့်မားသော လစာကို ကတိပေးသော အလုပ်ကမ်းလှမ်းချက်များကို သင်သံသယရှိသည်။",
+                    "မည်သည့်အလုပ်ကမ်းလှမ်းမှုကိုမဆို လက်ခံခြင်းမပြုမီ သင်သည် ကုမ္ပဏီ၏ ဝဘ်ဆိုဒ်နှင့် သုံးသပ်ချက်များကို သုတေသနပြုသည်။",
+                    "အလုပ်မစတင်ခင် ကုမ္ပဏီများက လေ့ကျင့်ရေးအခကြေးငွေ သို့မဟုတ် မှတ်ပုံတင်ကုန်ကျစရိတ်များ တောင်းခံခြင်းသည် ပုံမှန်ဖြစ်သည်။",
+                    "အွန်လိုင်းတွင် သင့်ကိုဆက်သွယ်သော မည်သည့်အလုပ်ခန့်သူနှင့်မဆို သင့် ID ကဒ်နှင့် ဘဏ်အသေးစိတ်အချက်အလက်များကို မျှဝေလိမ့်မည်။",
+                    "သင်သည် တုံ့ပြန်ခြင်းမပြုမီ ကုမ္ပဏီ၏တရားဝင် LinkedIn သို့မဟုတ် ဝဘ်ဆိုဒ်ကို စစ်ဆေးခြင်းဖြင့် အလုပ်ခန့်သူများကို အတည်ပြုသည်။",
+                    "အတုအလိုက်အလုပ်လှည့်ဖြားမှုများသည် မက်ဆေ့ဂျ်အက်ပ်များမှတစ်ဆင့် ကျောင်းသားများနှင့် အလုပ်ရှာဖွေသူများကို မကြာခဏ ပစ်မှတ်ထားကြောင်း သင်သိသည်။",
+                    "remote job ပလက်ဖောင်းများတွင် တရားဝင်လိုင်စင်များနှင့် စာရင်းသုံးသပ်ချက်များ ရှိမရှိ သင်စစ်ဆေးသည်။",
+                    
+                    "အွန်လိုင်းရှိ လူများသည် ခိုးယူထားသော ဓာတ်ပုံများ သို့မဟုတ် အတုအယောင်အမည်များကို အသုံးပြုနိုင်ကြောင်း သင်နားလည်သည်။",
+                    "အွန်လိုင်းတွင် သင်တွေ့ဆုံခဲ့သော တစ်စုံတစ်ဦးက ငွေတောင်းပါက၊ ကောင်းသောအကြောင်းပြချက်ရှိပါက ပို့ပေးရန် အဆင်ပြေသည်။",
+                    "အချစ်ရေးလှည့်ဖြားသူများသည် နိုင်ငံခြားတွင် အလုပ်လုပ်သည် သို့မဟုတ် အတည်ပြုရန်ခက်ခဲသော နေရာများတွင် ရှိသည်ဟု မကြာခဏ အခိုင်အမာဆိုကြောင်း သင်သိသည်။",
+                    "တစ်စုံတစ်ဦးက ငွေကြေးဆိုင်ရာ အကူအညီမပေးသည့်အတွက် သင့်ကို အပြစ်တင်စေပါက၊ ၎င်းသည် ခြယ်လှယ်မှုဖြစ်ကြောင်း သင်သတိပြုမိသည်။",
+                    "ယခင်က စကားပြောဆိုမှုများ ကောင်းမွန်ပုံပေါ်သော်လည်း၊ ငွေအတွက် ဖိအားပေးသူတစ်ဦးဦးကို သင်သည် တိုင်ကြား သို့မဟုတ် ပိတ်ဆို့လိမ့်မည်။",
+                    
+                    "လှည့်ဖြားမှုများသည် social media၊ အီးမေးလ်၊ ဖုန်းခေါ်ဆိုမှုများ၊ SMS နှင့် မက်ဆေ့ခ်ျအက်ပ်များမှတစ်ဆင့် ဖြစ်ပွားနိုင်ကြောင်း သင်သိသည်။",
+                    "ကြီးမားသောပလက်ဖောင်းများမှ ဖြစ်သောကြောင့် Facebook သို့မဟုတ် TikTok မှ ပရိုမိုးရှင်းလင့်ခ်များကို သင်အမြဲနှိပ်သည်။",
+                    "သင် ကောင်းစွာမသိသော လူများထံမှ ဖိုင်များ သို့မဟုတ် ပူးတွဲဖိုင်များကို ဒေါင်းလုဒ်လုပ်ရန် သင်သက်တောင့်သက်သာ ခံစားရသည်။",
+                    "လှည့်ဖြားသူများသည် ရဲ၊ သံရုံးဝန်ထမ်းများ သို့မဟုတ် အစိုးရအရာရှိများအဖြစ် ဖုန်းခေါ်ဆိုမှုများတွင် ဟန်ဆောင်နိုင်ကြောင်း သင်သိသည်။",
+                    "လှည့်ဖြားမှုများကို အာဏာပိုင်များ သို့မဟုတ် ပလက်ဖောင်းများသို့ တိုင်ကြားခြင်းသည် အခြားလူများကို ကာကွယ်ရန် အထောက်အကူဖြစ်စေကြောင်း သင်ယုံကြည်သည်။"
+                ]
+            },
+            zh: {
+                questions: [
+                    "在点击任何链接之前，您总是检查发件人的电子邮件地址或电话号码。",
+                    "当您收到要求您立即采取行动的紧急消息时，您会花时间先进行验证。",
+                    "您知道银行和政府办公室从不要求您提供密码或OTP代码（一次性密码）。",
+                    "如果密码容易记住，对多个账户使用同一个密码是可以的。",
+                    "您定期更新手机应用程序和操作系统以确保安全。",
+                    "如果网站看起来很专业，您相信输入个人信息是安全的。",
+                    "您听说过真实的诈骗故事并从中吸取了教训。",
+                    
+                    "您从不与任何人分享您的OTP或PIN，即使他们声称来自您的银行。",
+                    "在输入付款信息之前，您总是检查网站URL是否正确。",
+                    "您相信所有二维码都可以安全扫描，因为它们只是图片。",
+                    "您至少每周检查一次银行交易记录以发现可疑活动。",
+                    "如果您收到意外的银行退款通知，您会立即点击链接领取。",
+                    "如果有人自称来自您的\"银行\"要求您下载远程访问应用程序来解决问题，您会安装。",
+                    
+                    "您对承诺极高薪酬却工作量极少的工作机会持怀疑态度。",
+                    "在接受任何工作邀请之前，您会研究公司的网站和评论。",
+                    "公司在您开始工作之前要求培训费或注册费是正常的。",
+                    "您会与在线联系您的任何招聘人员分享您的身份证和银行详细信息。",
+                    "在回应之前，您通过查看公司的官方LinkedIn或网站来验证招聘人员。",
+                    "您知道虚假工作诈骗经常通过消息应用程序针对学生和求职者。",
+                    "您检查远程工作平台是否具有合法许可证和客户评论。",
+                    
+                    "您理解网上的人可能使用被盗照片或虚假身份。",
+                    "如果您在网上认识的人要钱，只要他们有充分的理由，寄给他们是可以的。",
+                    "您知道恋爱诈骗者经常声称在海外工作或在难以验证的地点工作。",
+                    "如果有人让您因为没有在经济上帮助他们而感到内疚，您会认识到这是一种操纵。",
+                    "即使之前的对话看起来很好，您也会举报或屏蔽任何向您施压要钱的人。",
+                    
+                    "您知道诈骗可以通过社交媒体、电子邮件、电话、短信和消息应用程序发生。",
+                    "您总是点击来自Facebook或TikTok的促销链接，因为它们来自大平台。",
+                    "您对下载来自您不太了解的人的文件或附件感到放心。",
+                    "您知道诈骗者可以在电话中冒充警察、大使馆工作人员或政府官员。",
+                    "您相信向当局或平台报告诈骗有助于保护其他人。"
+                ]
+            }
+        };
+
+        let currentLanguage = localStorage.getItem('language') || 'en';
+
+        // Language functions
+        function toggleLanguageDropdown() {
+            const dropdown = document.getElementById('languageDropdown');
+            dropdown.classList.toggle('active');
+        }
+
+        function changeLanguage(lang) {
+            currentLanguage = lang;
+            localStorage.setItem('language', lang);
+            
+            // Update dropdown display
+            const flags = { en: '🇬🇧', th: '🇹🇭', my: '🇲🇲', zh: '🇨🇳' };
+            const names = { en: 'EN', th: 'TH', my: 'MY', zh: 'ZH' };
+            
+            document.getElementById('currentLangFlag').textContent = flags[lang];
+            document.getElementById('currentLangName').textContent = names[lang];
+            
+            // Update selected state in dropdown
+            document.querySelectorAll('.language-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            event.target.closest('.language-option').classList.add('selected');
+            
+            // Close dropdown
+            document.getElementById('languageDropdown').classList.remove('active');
+            
+            // Update all text on page
+            updatePageText();
+            regenerateQuiz();
+        }
+
+        function updatePageText() {
+            const t = translations[currentLanguage];
+            
+            // Update all elements with data-translate attribute
+            document.querySelectorAll('[data-translate]').forEach(el => {
+                const key = el.getAttribute('data-translate');
+                if (t[key]) {
+                    if (el.tagName === 'INPUT' || el.tagName === 'BUTTON') {
+                        el.value = t[key];
+                    } else {
+                        el.textContent = t[key];
+                    }
+                }
+            });
+            
+            // Update option labels
+            document.querySelectorAll('.label-left').forEach(el => {
+                el.textContent = t.label_agree;
+            });
+            document.querySelectorAll('.label-right').forEach(el => {
+                el.textContent = t.label_disagree;
+            });
+        }
+
+        function regenerateQuiz() {
+            const container = document.getElementById('quizCategories');
+            container.innerHTML = '';
+            generateQuiz();
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const selector = document.querySelector('.language-selector');
+            const dropdown = document.getElementById('languageDropdown');
+            if (selector && !selector.contains(event.target)) {
+                dropdown.classList.remove('active');
+            }
+        });
+
+        // Initialize language on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            const savedLang = localStorage.getItem('language');
+            if (savedLang && savedLang !== 'en') {
+                changeLanguage(savedLang);
+            }
+            updatePageText();
+        });
+
+        // ===== ORIGINAL QUIZ CODE =====
+        const quizData = [
+            {
+                category: "cat_general",
+                icon: "🛡️",
+                questions: [
+                    {text: 0, reverse: false},
+                    {text: 1, reverse: false},
+                    {text: 2, reverse: false},
+                    {text: 3, reverse: true},
+                    {text: 4, reverse: false},
+                    {text: 5, reverse: true},
+                    {text: 6, reverse: false}
+                ]
+            },
+            {
+                category: "cat_banking",
+                icon: "💳",
+                questions: [
+                    {text: 7, reverse: false},
+                    {text: 8, reverse: false},
+                    {text: 9, reverse: true},
+                    {text: 10, reverse: false},
+                    {text: 11, reverse: true},
+                    {text: 12, reverse: true}
+                ]
+            },
+            {
+                category: "cat_job",
+                icon: "💼",
+                questions: [
+                    {text: 13, reverse: false},
+                    {text: 14, reverse: false},
+                    {text: 15, reverse: true},
+                    {text: 16, reverse: true},
+                    {text: 17, reverse: false},
+                    {text: 18, reverse: false},
+                    {text: 19, reverse: false}
+                ]
+            },
+            {
+                category: "cat_romance",
+                icon: "💔",
+                questions: [
+                    {text: 20, reverse: false},
+                    {text: 21, reverse: true},
+                    {text: 22, reverse: false},
+                    {text: 23, reverse: false},
+                    {text: 24, reverse: false}
+                ]
+            },
+            {
+                category: "cat_communication",
+                icon: "📱",
+                questions: [
+                    {text: 25, reverse: false},
+                    {text: 26, reverse: true},
+                    {text: 27, reverse: true},
+                    {text: 28, reverse: false},
+                    {text: 29, reverse: false}
+                ]
+            }
+        ];
+
+        let currentCategory = 0;
+        let answers = {};
+
+        function setBackground(categoryIndex) {
+            document.body.className = '';
+            const mainContent = document.getElementById('mainContent');
+            
+            document.querySelectorAll('.quiz-mascot').forEach(img => img.classList.remove('active'));
+            
+            if (categoryIndex === -1) {
+                document.body.classList.add('intro-bg');
+                mainContent.className = 'main-content intro';
+            } else if (categoryIndex === 5) {
+                document.body.classList.add('bg-result');
+                mainContent.className = 'main-content intro';
+            } else {
+                const mascot = document.getElementById(`mascot-${categoryIndex}`);
+                if (mascot) mascot.classList.add('active');
+                mainContent.className = 'main-content with-image';
+                
+                if (categoryIndex === 0) document.body.classList.add('bg-general');
+                else if (categoryIndex === 1) document.body.classList.add('bg-banking');
+                else if (categoryIndex === 2) document.body.classList.add('bg-job');
+                else if (categoryIndex === 3) document.body.classList.add('bg-romance');
+                else if (categoryIndex === 4) document.body.classList.add('bg-communication');
+            }
+        }
+
+        function generateQuiz() {
+            const container = document.getElementById('quizCategories');
+            const t = translations[currentLanguage];
+            const qt = quizDataTranslations[currentLanguage].questions;
+            
+            let questionNumber = 1;
+            
+            quizData.forEach((cat, catIndex) => {
+                let categoryHTML = `
+                    <div class="category-display" id="category${catIndex + 1}">
+                        <div class="category-header">
+                            <h2 class="category-title">${cat.icon} ${t[cat.category]}</h2>
+                        </div>
+                `;
+                
+                cat.questions.forEach(q => {
+                    categoryHTML += `
+                        <div class="question-item">
+                            <div class="question-text">${questionNumber}. ${qt[q.text]}</div>
+                            <div class="options-label">
+                                <span class="label-left">${t.label_agree}</span>
+                                <span class="label-right">${t.label_disagree}</span>
+                            </div>
+                            <div class="options">
+                                <div class="option"><input type="radio" name="q${questionNumber}" value="5"></div>
+                                <div class="option"><input type="radio" name="q${questionNumber}" value="4"></div>
+                                <div class="option"><input type="radio" name="q${questionNumber}" value="3"></div>
+                                <div class="option"><input type="radio" name="q${questionNumber}" value="2"></div>
+                                <div class="option"><input type="radio" name="q${questionNumber}" value="1"></div>
+                            </div>
+                        </div>
+                    `;
+                    questionNumber++;
+                });
+                
+                categoryHTML += `</div>`;
+                container.innerHTML += categoryHTML;
+            });
+        }
+
+        function startQuiz() {
+            document.getElementById('introSection').style.display = 'none';
+            setBackground(0);
+            showCategory(0);
+            document.getElementById('footer').style.display = 'flex';
+        }
+
+        function showCategory(index) {
+            document.querySelectorAll('.category-display').forEach(el => el.classList.remove('active'));
+            document.getElementById(`category${index + 1}`).classList.add('active');
+            setBackground(index);
+            currentCategory = index;
+            updateButtons();
+        }
+
+        function updateButtons() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            prevBtn.style.display = currentCategory === 0 ? 'none' : 'block';
+            nextBtn.style.display = 'block';
+        }
+
+        function nextCategory() {
+            if (!validateCategory()) {
+                alert(translations[currentLanguage].alert_complete);
+                return;
+            }
+            
+            saveAnswers();
+            
+            if (currentCategory === 4) {
+                showResults();
+            } else {
+                showCategory(currentCategory + 1);
+                window.scrollTo(0, 0);
+            }
+        }
+
+        function previousCategory() {
+            saveAnswers();
+            showCategory(currentCategory - 1);
+            window.scrollTo(0, 0);
+        }
+
+        function validateCategory() {
+            let startQ = 1;
+            for (let i = 0; i < currentCategory; i++) {
+                startQ += quizData[i].questions.length;
+            }
+            
+            for (let i = 0; i < quizData[currentCategory].questions.length; i++) {
+                const qNum = startQ + i;
+                if (!document.querySelector(`input[name="q${qNum}"]:checked`)) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        function saveAnswers() {
+            let startQ = 1;
+            for (let i = 0; i < currentCategory; i++) {
+                startQ += quizData[i].questions.length;
+            }
+            
+            for (let i = 0; i < quizData[currentCategory].questions.length; i++) {
+                const qNum = startQ + i;
+                const selected = document.querySelector(`input[name="q${qNum}"]:checked`);
+                if (selected) {
+                    answers[qNum] = parseInt(selected.value);
+                }
+            }
+        }
+
+        function showResults() {
+            document.querySelectorAll('.category-display').forEach(el => el.style.display = 'none');
+            document.getElementById('footer').style.display = 'none';
+            document.getElementById('resultContainer').classList.add('active');
+            setBackground(5);
+            
+            const t = translations[currentLanguage];
+            let totalScore = 0;
+            let questionNum = 1;
+            const categoryScores = [];
+            
+            quizData.forEach((cat, catIndex) => {
+                let categoryTotal = 0;
+                let categoryMax = cat.questions.length * 5;
+                
+                cat.questions.forEach(q => {
+                    let score = answers[questionNum];
+                    if (q.reverse) {
+                        score = 6 - score;
+                    }
+                    categoryTotal += score;
+                    totalScore += score;
+                    questionNum++;
+                });
+                
+                const categoryPercentage = (categoryTotal / categoryMax) * 100;
+                categoryScores.push({
+                    name: cat.icon + ' ' + t[cat.category],
+                    percentage: categoryPercentage.toFixed(1)
+                });
+            });
+            
+            const maxScore = 30 * 5;
+            const percentage = (totalScore / maxScore) * 100;
+            
+            document.getElementById('scorePercentage').textContent = percentage.toFixed(1) + '%';
+            
+            const scoreCircle = document.getElementById('scoreCircle');
+            const riskLevel = document.getElementById('riskLevel');
+            const interpretation = document.getElementById('interpretation');
+            
+            if (percentage >= 80) {
+                scoreCircle.style.boxShadow = '0 8px 24px rgba(76, 175, 80, 0.4)';
+                riskLevel.style.background = '#d4edda';
+                riskLevel.style.color = '#155724';
+                riskLevel.textContent = t.risk_low;
+                interpretation.textContent = t.interp_low;
+            } else if (percentage >= 60) {
+                scoreCircle.style.boxShadow = '0 8px 24px rgba(255, 193, 7, 0.4)';
+                riskLevel.style.background = '#fff3cd';
+                riskLevel.style.color = '#856404';
+                riskLevel.textContent = t.risk_moderate;
+                interpretation.textContent = t.interp_moderate;
+            } else if (percentage >= 40) {
+                scoreCircle.style.boxShadow = '0 8px 24px rgba(255, 152, 0, 0.4)';
+                riskLevel.style.background = '#f8d7da';
+                riskLevel.style.color = '#721c24';
+                riskLevel.textContent = t.risk_high;
+                interpretation.textContent = t.interp_high;
+            } else {
+                scoreCircle.style.boxShadow = '0 8px 24px rgba(244, 67, 54, 0.4)';
+                riskLevel.style.background = '#f8d7da';
+                riskLevel.style.color = '#721c24';
+                riskLevel.textContent = t.risk_critical;
+                interpretation.textContent = t.interp_critical;
+            }
+            
+            let categoryHTML = '';
+            categoryScores.forEach(cat => {
+                categoryHTML += `
+                    <div class="category-score">
+                        <span class="category-name">${cat.name}</span>
+                        <span class="category-percentage">${cat.percentage}%</span>
+                    </div>
+                `;
+            });
+            document.getElementById('categoryScores').innerHTML = categoryHTML;
+            
+            window.scrollTo(0, 0);
+        }
+
+        function restartQuiz() {
+            currentCategory = 0;
+            answers = {};
+            
+            document.querySelectorAll('input[type="radio"]').forEach(input => input.checked = false);
+            
+            document.getElementById('resultContainer').classList.remove('active');
+            document.getElementById('introSection').style.display = 'block';
+            document.querySelectorAll('.category-display').forEach(el => {
+                el.classList.remove('active');
+                el.style.display = 'none';
+            });
+            document.getElementById('footer').style.display = 'none';
+            setBackground(-1);
+            
+            window.scrollTo(0, 0);
+        }
+
+        generateQuiz();
+        setBackground(-1);
+    </script>
+</body>
+</html>

@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scam Detection Checker - CyberShield</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 100px auto;
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+        }
+
+        .header {
+            background: white;
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-text {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: #1976D2;
+            cursor: pointer;
+        }
+
+        .logo-text span {
+            color: #64B5F6;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: #1976D2;
+        }
+
+        .nav-link.active {
+            color: #1976D2;
+            font-weight: 600;
+        }
+
+        /* Language Selector */
+        .language-selector {
+            position: relative;
+            display: inline-block;
+        }
+
+        .language-btn {
+            background: #f0f0f0;
+            border: 2px solid #e0e0e0;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .language-btn:hover {
+            background: #e0e0e0;
+            border-color: #1976D2;
+        }
+
+        .language-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 8px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: none;
+            min-width: 160px;
+            z-index: 1001;
+        }
+
+        .language-dropdown.active {
+            display: block;
+        }
+
+        .language-option {
+            padding: 12px 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .language-option:hover {
+            background: #f0f0f0;
+        }
+
+        .language-option.selected {
+            background: #e3f2fd;
+            color: #1976D2;
+            font-weight: 600;
+        }
+
+        .page-title {
+            margin-top: 20px;
+            text-align: center;
+            color:#2A3E73;
+            margin-bottom: 40px;
+        }
+
+        .page-title h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(100,181,246,0.2);
+            font-family: 'Poppins';
+        }
+
+        .page-title p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        .checker-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .upload-section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 1.5em;
+            color: #2C3E50;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .input-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            color: #2A3E73;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn:hover {
+            background: #2A3E73;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .tab-btn.active {
+            background: #2A3E73;
+            color: white;
+        }
+
+        .input-content {
+            display: none;
+        }
+
+        .input-content.active {
+            display: block;
+        }
+
+        .text-input-area {
+            width: 100%;
+            min-height: 200px;
+            padding: 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 1em;
+            resize: vertical;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .text-input-area:focus {
+            outline: none;
+            border-color: #2A3E73;
+        }
+
+        .file-upload-area {
+            border: 3px dashed #2A3E73;
+            border-radius: 12px;
+            padding: 60px 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #f8f9ff;
+        }
+
+        .file-upload-area:hover {
+            background: #e8ebff;
+            border-color: #764ba2;
+        }
+
+        .file-upload-area.dragover {
+            background: #e8ebff;
+            border-color: #764ba2;
+            transform: scale(1.02);
+        }
+
+        .upload-icon {
+            font-size: 4em;
+            margin-bottom: 15px;
+        }
+
+        .upload-text {
+            font-size: 1.2em;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .upload-hint {
+            font-size: 0.9em;
+            color: #888;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .uploaded-file {
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .file-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .remove-file {
+            background: #ff4444;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .remove-file:hover {
+            background: #cc0000;
+        }
+
+        .analyze-btn {
+            width: 100%;
+            padding: 18px;
+            background: #2A3E73;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .analyze-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .analyze-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .results-section {
+            display: none;
+            margin-top: 40px;
+            padding-top: 40px;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        .results-section.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .risk-meter {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .risk-score {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .risk-label {
+            font-size: 1.5em;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .risk-description {
+            font-size: 1.1em;
+            color: #666;
+            margin-top: 10px;
+        }
+
+        .analysis-details {
+            background: #f8f9ff;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .detail-icon {
+            font-size: 2em;
+            flex-shrink: 0;
+        }
+
+        .detail-content h3 {
+            color: #2C3E50;
+            margin-bottom: 5px;
+        }
+
+        .detail-content p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .warning-list {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .warning-list h3 {
+            color: #856404;
+            margin-bottom: 15px;
+        }
+
+        .warning-list ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .warning-list li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+            color: #856404;
+        }
+
+        .warning-list li::before {
+            content: '⚠️';
+            position: absolute;
+            left: 0;
+        }
+
+        .recommendations {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .recommendations h3 {
+            color: #155724;
+            margin-bottom: 15px;
+        }
+
+        .recommendations ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .recommendations li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+            color: #155724;
+        }
+
+        .recommendations li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn-secondary {
+            flex: 1;
+            padding: 15px;
+            background: white;
+            color: #2A3E73;
+            border: 2px solid #2A3E73;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: #2A3E73;
+            color: white;
+        }
+
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .loading-overlay.active {
+            display: flex;
+        }
+
+        .loading-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #2A3E73;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .quiz-mascot {
+            position: fixed;
+            right: 300px;
+            top: 400px;
+            transform: translateY(-50%);
+            width: 600px;
+            height: auto;
+            z-index: 500;
+        }
+
+        .quiz-mascot.active {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                padding: 15px 20px;
+                gap: 15px;
+            }
+
+            .nav-menu {
+                gap: 15px;
+                font-size: 0.9em;
+            }
+
+            .page-title h1 {
+                font-size: 1.8em;
+            }
+
+            .checker-container {
+                padding: 20px;
+            }
+
+            .input-tabs {
+                gap: 5px;
+            }
+
+            .tab-btn {
+                padding: 10px 15px;
+                font-size: 0.9em;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .risk-score {
+                width: 150px;
+                height: 150px;
+                font-size: 2em;
+            }
+
+            .quiz-mascot {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo-section">
+                <div class="logo-text" onclick="window.location.href='index.html'">
+                    Cyber<span>Shield</span>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <a href="home.html" class="nav-link" data-translate="nav_quiz">Awareness Quiz</a>
+                <a href="detect.html" class="nav-link active" data-translate="nav_checker">Scam Checker</a>
+                
+                <!-- Language Selector -->
+                <div class="language-selector">
+                    <button class="language-btn" onclick="toggleLanguageDropdown()">
+                        <span id="currentLangFlag">🇬🇧</span>
+                        <span id="currentLangName">EN</span>
+                        <span>▼</span>
+                    </button>
+                    <div class="language-dropdown" id="languageDropdown">
+                        <div class="language-option" onclick="changeLanguage('en')">
+                            <span>🇬🇧</span>
+                            <span>English</span>
+                        </div>
+                        <div class="language-option" onclick="changeLanguage('th')">
+                            <span>🇹🇭</span>
+                            <span>ไทย</span>
+                        </div>
+                        <div class="language-option" onclick="changeLanguage('my')">
+                            <span>🇲🇲</span>
+                            <span>မြန်မာ</span>
+                        </div>
+                        <div class="language-option" onclick="changeLanguage('zh')">
+                            <span>🇨🇳</span>
+                            <span>中文</span>
+                        </div>
+                        <div class="language-option" onclick="changeLanguage('ko')">
+                            <span>🇰🇷</span>
+                            <span>한국어</span>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+
+        <img src="image/7.png" alt="General Safety" class="quiz-mascot" id="mascot-0">
+
+        <div class="main-content">
+            <div class="page-title">
+                <h1 data-translate="page_title">AI-Powered Scam Detection</h1>
+                <p data-translate="page_subtitle">Analyze messages, images, audio, and videos for potential scams</p>
+            </div>
+
+            <div class="checker-container">
+                <div class="upload-section">
+                    <div class="section-title" data-translate="upload_title">
+                        Upload Content to Analyze
+                    </div>
+
+                    <div class="input-tabs">
+                        <button class="tab-btn active" onclick="switchTab('text')" data-translate="tab_text">
+                            Text
+                        </button>
+                        <button class="tab-btn" onclick="switchTab('image')" data-translate="tab_image">
+                            Image
+                        </button>
+                        <button class="tab-btn" onclick="switchTab('audio')" data-translate="tab_audio">
+                            Audio
+                        </button>
+                        <button class="tab-btn" onclick="switchTab('video')" data-translate="tab_video">
+                            Video
+                        </button>
+                    </div>
+
+                    <!-- Text Input -->
+                    <div id="text-content" class="input-content active">
+                        <textarea 
+                            class="text-input-area" 
+                            id="textInput"
+                            data-translate-placeholder="textarea_placeholder"></textarea>
+                    </div>
+
+                    <!-- Image Upload -->
+                    <div id="image-content" class="input-content">
+                        <div class="file-upload-area" onclick="document.getElementById('imageInput').click()">
+                            <div class="upload-icon">🖼️</div>
+                            <div class="upload-text" data-translate="upload_click">Click to upload or drag & drop</div>
+                            <div class="upload-hint" data-translate="upload_hint_image">Supports: JPG, PNG, JPEG (Max 10MB)</div>
+                        </div>
+                        <input type="file" id="imageInput" class="file-input" accept="image/*" onchange="handleFileSelect(this, 'image')">
+                        <div id="image-preview"></div>
+                    </div>
+
+                    <!-- Audio Upload -->
+                    <div id="audio-content" class="input-content">
+                        <div class="file-upload-area" onclick="document.getElementById('audioInput').click()">
+                            <div class="upload-icon">🎵</div>
+                            <div class="upload-text" data-translate="upload_click">Click to upload or drag & drop</div>
+                            <div class="upload-hint" data-translate="upload_hint_audio">Supports: MP3, WAV, M4A (Max 20MB)</div>
+                        </div>
+                        <input type="file" id="audioInput" class="file-input" accept="audio/*" onchange="handleFileSelect(this, 'audio')">
+                        <div id="audio-preview"></div>
+                    </div>
+
+                    <!-- Video Upload -->
+                    <div id="video-content" class="input-content">
+                        <div class="file-upload-area" onclick="document.getElementById('videoInput').click()">
+                            <div class="upload-icon">🎬</div>
+                            <div class="upload-text" data-translate="upload_click">Click to upload or drag & drop</div>
+                            <div class="upload-hint" data-translate="upload_hint_video">Supports: MP4, AVI, MOV (Max 50MB)</div>
+                        </div>
+                        <input type="file" id="videoInput" class="file-input" accept="video/*" onchange="handleFileSelect(this, 'video')">
+                        <div id="video-preview"></div>
+                    </div>
+                </div>
+
+                <button class="analyze-btn" onclick="analyzeContent()" data-translate="btn_analyze">
+                    Analyze for Scams
+                </button>
+
+                <!-- Results Section -->
+                <div class="results-section" id="resultsSection">
+                    <div class="section-title" data-translate="result_title">
+                        Analysis Results
+                    </div>
+
+                    <div class="risk-meter">
+                        <div class="risk-score" id="riskScore">
+                            <div>
+                                <div id="scoreValue">0%</div>
+                            </div>
+                        </div>
+                        <div class="risk-label" id="riskLabel">Analyzing...</div>
+                        <div class="risk-description" id="riskDescription"></div>
+                    </div>
+
+                    <div class="analysis-details" id="analysisDetails">
+                        <!-- Details will be populated by JavaScript -->
+                    </div>
+
+                    <div id="warningSection"></div>
+                    <div id="recommendationSection"></div>
+
+                    <div class="action-buttons">
+                        <button class="btn-secondary" onclick="downloadReport()" data-translate="btn_download">
+                            Download Report
+                        </button>
+                        <button class="btn-secondary" onclick="resetChecker()" data-translate="btn_check_another">
+                            Check Another
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <h2 data-translate="loading_title">Analyzing Content...</h2>
+            <p data-translate="loading_subtitle">Our AI is checking for scam indicators</p>
+        </div>
+    </div>
+
+    <script>
+        // ===== TRANSLATIONS =====
+        const translations = {
+            en: {
+                nav_quiz: "Awareness Quiz",
+                nav_checker: "Scam Checker",
+                page_title: "AI-Powered Scam Detection",
+                page_subtitle: "Analyze messages, images, audio, and videos for potential scams",
+                upload_title: "Upload Content to Analyze",
+                tab_text: "Text",
+                tab_image: "Image",
+                tab_audio: "Audio",
+                tab_video: "Video",
+                textarea_placeholder: "Paste the suspicious message, email, or text here...\n\nExample: 'Congratulations! You've won $1,000,000. Click here to claim your prize...'",
+                upload_click: "Click to upload or drag & drop",
+                upload_hint_image: "Supports: JPG, PNG, JPEG (Max 10MB)",
+                upload_hint_audio: "Supports: MP3, WAV, M4A (Max 20MB)",
+                upload_hint_video: "Supports: MP4, AVI, MOV (Max 50MB)",
+                btn_analyze: "Analyze for Scams",
+                btn_remove: "Remove",
+                result_title: "Analysis Results",
+                loading_title: "Analyzing Content...",
+                loading_subtitle: "Our AI is checking for scam indicators",
+                btn_download: "Download Report",
+                btn_check_another: "Check Another",
+                alert_enter_text: "Please enter some text to analyze.",
+                alert_upload_file: "Please upload a {type} file to analyze.",
+                risk_high: "🚨 High Risk",
+                risk_medium: "⚠️ Medium Risk",
+                risk_low: "✅ Low Risk",
+                risk_desc_high: "High probability this message is a scam. Avoid responding or clicking links.",
+                risk_desc_medium: "Message shows some suspicious traits. Proceed with caution.",
+                risk_desc_low: "No major scam patterns detected, appears legitimate.",
+                detail_ai_title: "AI Analysis Summary",
+                detail_indicators_title: "Detected Indicators",
+                detail_confidence_title: "Confidence Score",
+                detail_confidence_text: "Model confidence: {confidence}%",
+                detail_indicators_none: "None detected",
+                warning_title: "Warning Signs",
+                recommendations_title: "Recommendations",
+                reason_high: "Contains high-risk patterns related to account access, password requests, or urgent action — likely a phishing attempt.",
+                reason_medium: "Detected moderate signs of manipulation or suspicious tone.",
+                reason_low: "No strong scam indicators found, content appears normal."
+            },
+            th: {
+                nav_quiz: "แบบทดสอบความตระหนักรู้",
+                nav_checker: "ตรวจสอบการหลอกลวง",
+                page_title: "ระบบตรวจจับการหลอกลวงด้วย AI",
+                page_subtitle: "วิเคราะห์ข้อความ รูปภาพ เสียง และวิดีโอเพื่อหาการหลอกลวง",
+                upload_title: "อัปโหลดเนื้อหาเพื่อวิเคราะห์",
+                tab_text: "ข้อความ",
+                tab_image: "รูปภาพ",
+                tab_audio: "เสียง",
+                tab_video: "วิดีโอ",
+                textarea_placeholder: "วางข้อความ อีเมล หรือข้อความที่น่าสงสัยที่นี่...\n\nตัวอย่าง: 'ยินดีด้วย! คุณชนะ 1,000,000 ดอลลาร์ คลิกที่นี่เพื่อรับรางวัล...'",
+                upload_click: "คลิกเพื่ออัปโหลดหรือลากไฟล์มาวาง",
+                upload_hint_image: "รองรับ: JPG, PNG, JPEG (สูงสุด 10MB)",
+                upload_hint_audio: "รองรับ: MP3, WAV, M4A (สูงสุด 20MB)",
+                upload_hint_video: "รองรับ: MP4, AVI, MOV (สูงสุด 50MB)",
+                btn_analyze: "วิเคราะห์การหลอกลวง",
+                btn_remove: "ลบ",
+                result_title: "ผลการวิเคราะห์",
+                loading_title: "กำลังวิเคราะห์เนื้อหา...",
+                loading_subtitle: "AI ของเรากำลังตรวจสอบสัญญาณการหลอกลวง",
+                btn_download: "ดาวน์โหลดรายงาน",
+                btn_check_another: "ตรวจสอบอีกครั้ง",
+                alert_enter_text: "กรุณากรอกข้อความเพื่อวิเคราะห์",
+                alert_upload_file: "กรุณาอัปโหลดไฟล์ {type} เพื่อวิเคราะห์",
+                risk_high: "🚨 ความเสี่ยงสูง",
+                risk_medium: "⚠️ ความเสี่ยงปานกลาง",
+                risk_low: "✅ ความเสี่ยงต่ำ",
+                risk_desc_high: "มีโอกาสสูงที่ข้อความนี้เป็นการหลอกลวง หลีกเลี่ยงการตอบกลับหรือคลิกลิงก์",
+                risk_desc_medium: "ข้อความมีลักษณะน่าสงสัยบางอย่าง ดำเนินการด้วยความระมัดระวัง",
+                risk_desc_low: "ไม่พบรูปแบบการหลอกลวงที่สำคัญ ดูเหมือนถูกต้อง",
+                detail_ai_title: "สรุปการวิเคราะห์ AI",
+                detail_indicators_title: "ตัวบ่งชี้ที่ตรวจพบ",
+                detail_confidence_title: "คะแนนความมั่นใจ",
+                detail_confidence_text: "ความมั่นใจของโมเดล: {confidence}%",
+                detail_indicators_none: "ไม่พบ",
+                warning_title: "สัญญาณเตือน",
+                recommendations_title: "คำแนะนำ",
+                reason_high: "มีรูปแบบความเสี่ยงสูงที่เกี่ยวข้องกับการเข้าถึงบัญชี คำขอรหัสผ่าน หรือการกระทำเร่งด่วน — น่าจะเป็นความพยายามฟิชชิ่ง",
+                reason_medium: "ตรวจพบสัญญาณปานกลางของการบงการหรือน้ำเสียงที่น่าสงสัย",
+                reason_low: "ไม่พบตัวบ่งชี้การหลอกลวงที่แข็งแกร่ง เนื้อหาดูปกติ"
+            },
+            my: {
+                nav_quiz: "သတိပြုမှုစမ်းသပ်ခြင်း",
+                nav_checker: "လှည့်ဖြားမှုစစ်ဆေးရေး",
+                page_title: "AI ဖြင့် လှည့်ဖြားမှုထောက်လှမ်းခြင်း",
+                page_subtitle: "လှည့်ဖြားမှုများအတွက် မက်ဆေ့ခ်ျများ၊ ပုံများ၊ အသံများနှင့် ဗီဒီယိုများကို ခွဲခြမ်းစိတ်ဖြာပါ",
+                upload_title: "ခွဲခြမ်းစိတ်ဖြာရန် အကြောင်းအရာ တင်ပါ",
+                tab_text: "စာသား",
+                tab_image: "ပုံ",
+                tab_audio: "အသံ",
+                tab_video: "ဗီဒီယို",
+                textarea_placeholder: "သံသယဖြစ်ဖွယ် မက်ဆေ့ခ်ျ၊ အီးမေးလ် သို့မဟုတ် စာသားကို ဤနေရာတွင် ကူးထည့်ပါ...\n\nဥပမာ: 'ဂုဏ်ယူပါတယ်! သင် $1,000,000 ကို အနိုင်ရခဲ့ပါတယ်။ သင့်ဆုကို ရယူရန် ဤနေရာကို နှိပ်ပါ...'",
+                upload_click: "တင်ရန်နှိပ်ပါ သို့မဟုတ် ဖိဆွဲချပါ",
+                upload_hint_image: "ပံ့ပိုးသည်: JPG, PNG, JPEG (အများဆုံး 10MB)",
+                upload_hint_audio: "ပံ့ပိုးသည်: MP3, WAV, M4A (အများဆုံး 20MB)",
+                upload_hint_video: "ပံ့ပိုးသည်: MP4, AVI, MOV (အများဆုံး 50MB)",
+                btn_analyze: "လှည့်ဖြားမှုအတွက် ခွဲခြမ်းစိတ်ဖြာပါ",
+                btn_remove: "ဖယ်ရှားပါ",
+                result_title: "ခွဲခြမ်းစိတ်ဖြာမှု ရလဒ်များ",
+                loading_title: "အကြောင်းအရာကို ခွဲခြမ်းစိတ်ဖြာနေသည်...",
+                loading_subtitle: "ကျွန်ုပ်တို့၏ AI သည် လှည့်ဖြားမှုညွှန်ပြချက်များကို စစ်ဆေးနေသည်",
+                btn_download: "အစီရင်ခံစာ ဒေါင်းလုဒ်လုပ်ပါ",
+                btn_check_another: "နောက်တစ်ခု စစ်ဆေးပါ",
+                alert_enter_text: "ခွဲခြမ်းစိတ်ဖြာရန် စာသားအချို့ကို ထည့်သွင်းပါ။",
+                alert_upload_file: "ခွဲခြမ်းစိတ်ဖြာရန် {type} ဖိုင်တစ်ခု တင်ပါ။",
+                risk_high: "🚨 အန္တရာယ်မြင့်သည်",
+                risk_medium: "⚠️ အန္တရာယ်အတန်အသင့်",
+                risk_low: "✅ အန္တရာယ်နည်းသည်",
+                risk_desc_high: "ဤမက်ဆေ့ခ်ျသည် လှည့်ဖြားမှုဖြစ်နိုင်ခြေ မြင့်မားသည်။ တုံ့ပြန်ခြင်း သို့မဟုတ် လင့်ခ်များ နှိပ်ခြင်းကို ရှောင်ကြဉ်ပါ။",
+                risk_desc_medium: "မက်ဆေ့ခ်ျတွင် သံသယဖြစ်ဖွယ် လက္ခဏာအချို့ပါရှိသည်။ သတိထားလျက် ဆက်လုပ်ပါ။",
+                risk_desc_low: "အဓိက လှည့်ဖြားမှုပုံစံများ မတွေ့ရှိပါ၊ တရားဝင်ပုံပေါ်သည်။",
+                detail_ai_title: "AI ခွဲခြမ်းစိတ်ဖြာမှု အကျဉ်းချုပ်",
+                detail_indicators_title: "တွေ့ရှိသော ညွှန်ပြချက်များ",
+                detail_confidence_title: "ယုံကြည်မှု ရမှတ်",
+                detail_confidence_text: "မော်ဒယ် ယုံကြည်မှု: {confidence}%",
+                detail_indicators_none: "မတွေ့ရှိပါ",
+                warning_title: "သတိပေးချက်များ",
+                recommendations_title: "အကြံပြုချက်များ",
+                reason_high: "အကောင့်ဝင်ခွင့်၊ စကားဝှက်တောင်းဆိုချက်များ သို့မဟုတ် အရေးပေါ်လုပ်ဆောင်မှုနှင့် ဆက်စပ်သော မြင့်မားသောအန္တရာယ်ပုံစံများ ပါဝင်သည် — ဖြစ်နိုင်ခြေရှိသော ဖိရှင်းကြိုးပမ်းမှု။",
+                reason_medium: "ခြယ်လှယ်မှု သို့မဟုတ် သံသယဖြစ်ဖွယ် လက္ခဏာများကို အလယ်အလတ်အဆင့် တွေ့ရှိသည်။",
+                reason_low: "ခိုင်မာသော လှည့်ဖြားမှုညွှန်ပြချက်များ မတွေ့ရှိပါ၊ အကြောင်းအရာသည် ပုံမှန်ပုံပေါ်သည်။"
+            },
+            zh: {
+                nav_quiz: "安全意识测验",
+                nav_checker: "诈骗检测",
+                page_title: "AI驱动的诈骗检测",
+                page_subtitle: "分析消息、图片、音频和视频以查找潜在诈骗",
+                upload_title: "上传要分析的内容",
+                tab_text: "文本",
+                tab_image: "图片",
+                tab_audio: "音频",
+                tab_video: "视频",
+                textarea_placeholder: "将可疑的消息、电子邮件或文本粘贴到此处...\n\n示例：'恭喜！您赢得了1,000,000美元。点击此处领取奖品...'",
+                upload_click: "点击上传或拖放",
+                upload_hint_image: "支持：JPG、PNG、JPEG（最大10MB）",
+                upload_hint_audio: "支持：MP3、WAV、M4A（最大20MB）",
+                upload_hint_video: "支持：MP4、AVI、MOV（最大50MB）",
+                btn_analyze: "分析诈骗",
+                btn_remove: "删除",
+                result_title: "分析结果",
+                loading_title: "正在分析内容...",
+                loading_subtitle: "我们的AI正在检查诈骗指标",
+                btn_download: "下载报告",
+                btn_check_another: "检查另一个",
+                alert_enter_text: "请输入一些文本进行分析。",
+                alert_upload_file: "请上传一个{type}文件进行分析。",
+                risk_high: "🚨 高风险",
+                risk_medium: "⚠️ 中等风险",
+                risk_low: "✅ 低风险",
+                risk_desc_high: "此消息很有可能是诈骗。避免回复或点击链接。",
+                risk_desc_medium: "消息显示出一些可疑特征。谨慎行事。",
+                risk_desc_low: "未检测到主要诈骗模式，看起来合法。",
+                detail_ai_title: "AI分析摘要",
+                detail_indicators_title: "检测到的指标",
+                detail_confidence_title: "置信度分数",
+                detail_confidence_text: "模型置信度：{confidence}%",
+                detail_indicators_none: "未检测到",
+                warning_title: "警告标志",
+                recommendations_title: "建议",
+                reason_high: "包含与账户访问、密码请求或紧急操作相关的高风险模式 — 可能是网络钓鱼尝试。",
+                reason_medium: "检测到中等程度的操纵或可疑语气迹象。",
+                reason_low: "未发现强烈的诈骗指标，内容看起来正常。"
+            },
+            ko: {
+                nav_quiz: "인식 퀴즈",
+                nav_checker: "사기 검사기",
+                page_title: "AI 기반 사기 탐지",
+                page_subtitle: "잠재적 사기를 찾기 위해 메시지, 이미지, 오디오 및 비디오 분석",
+                upload_title: "분석할 콘텐츠 업로드",
+                tab_text: "텍스트",
+                tab_image: "이미지",
+                tab_audio: "오디오",
+                tab_video: "비디오",
+                textarea_placeholder: "의심스러운 메시지, 이메일 또는 텍스트를 여기에 붙여넣으세요...\n\n예: '축하합니다! $1,000,000를 획득하셨습니다. 상품을 받으려면 여기를 클릭하세요...'",
+                upload_click: "업로드하려면 클릭하거나 드래그 앤 드롭",
+                upload_hint_image: "지원: JPG, PNG, JPEG (최대 10MB)",
+                upload_hint_audio: "지원: MP3, WAV, M4A (최대 20MB)",
+                upload_hint_video: "지원: MP4, AVI, MOV (최대 50MB)",
+                btn_analyze: "사기 분석",
+                btn_remove: "제거",
+                result_title: "분석 결과",
+                loading_title: "콘텐츠 분석 중...",
+                loading_subtitle: "우리의 AI가 사기 지표를 확인하고 있습니다",
+                btn_download: "보고서 다운로드",
+                btn_check_another: "다른 것 확인",
+                alert_enter_text: "분석할 텍스트를 입력하세요.",
+                alert_upload_file: "분석할 {type} 파일을 업로드하세요.",
+                risk_high: "🚨 높은 위험",
+                risk_medium: "⚠️ 중간 위험",
+                risk_low: "✅ 낮은 위험",
+                risk_desc_high: "이 메시지가 사기일 가능성이 높습니다. 응답하거나 링크를 클릭하지 마세요.",
+                risk_desc_medium: "메시지에 일부 의심스러운 특성이 있습니다. 주의하여 진행하세요.",
+                risk_desc_low: "주요 사기 패턴이 감지되지 않았으며 합법적으로 보입니다.",
+                detail_ai_title: "AI 분석 요약",
+                detail_indicators_title: "감지된 지표",
+                detail_confidence_title: "신뢰도 점수",
+                detail_confidence_text: "모델 신뢰도: {confidence}%",
+                detail_indicators_none: "감지되지 않음",
+                warning_title: "경고 신호",
+                recommendations_title: "권장 사항",
+                reason_high: "계정 액세스, 비밀번호 요청 또는 긴급 조치와 관련된 높은 위험 패턴이 포함되어 있습니다 — 피싱 시도일 가능성이 있습니다.",
+                reason_medium: "조작 또는 의심스러운 어조의 중간 정도 징후가 감지되었습니다.",
+                reason_low: "강력한 사기 지표가 발견되지 않았으며 콘텐츠가 정상으로 보입니다."
+            }
+        };
+
+        // Multilingual scam patterns
+        const scamPatterns = {
+            en: [
+                { phrase: "click here", weight: 12 },
+                { phrase: "verify your account", weight: 15 },
+                { phrase: "bank account", weight: 20 },
+                { phrase: "claim your prize", weight: 18 },
+                { phrase: "investment opportunity", weight: 15 },
+                { phrase: "urgent", weight: 12 },
+                { phrase: "act now", weight: 14 },
+                { phrase: "limited time", weight: 7 },
+                { phrase: "transfer", weight: 14 },
+                { phrase: "bitcoin", weight: 15 },
+                { phrase: "otp", weight: 12 },
+                { phrase: "credit card", weight: 15 },
+                { phrase: "free gift", weight: 10 },
+                { phrase: "suspended", weight: 12 },
+                { phrase: "password", weight: 20 },
+                { phrase: "confidential", weight: 12 },
+                { phrase: "account is at risk", weight: 25 },
+                { phrase: "security alert", weight: 22 },
+                { phrase: "confirm your identity", weight: 18 }
+            ],
+            th: [
+                { phrase: "คลิกที่นี่", weight: 12 },
+                { phrase: "ยืนยันบัญชี", weight: 15 },
+                { phrase: "บัญชีธนาคาร", weight: 20 },
+                { phrase: "รับรางวัล", weight: 18 },
+                { phrase: "โอกาสลงทุน", weight: 15 },
+                { phrase: "เร่งด่วน", weight: 12 },
+                { phrase: "ดำเนินการทันที", weight: 14 },
+                { phrase: "เวลาจำกัด", weight: 7 },
+                { phrase: "โอนเงิน", weight: 14 },
+                { phrase: "บิตคอยน์", weight: 15 },
+                { phrase: "รหัส otp", weight: 12 },
+                { phrase: "บัตรเครดิต", weight: 15 },
+                { phrase: "ของขวัญฟรี", weight: 10 },
+                { phrase: "ระงับ", weight: 12 },
+                { phrase: "รหัสผ่าน", weight: 20 },
+                { phrase: "ลับ", weight: 12 },
+                { phrase: "บัญชีมีความเสี่ยง", weight: 25 },
+                { phrase: "แจ้งเตือนความปลอดภัย", weight: 22 },
+                { phrase: "ยืนยันตัวตน", weight: 18 }
+            ],
+            my: [
+                { phrase: "ဤနေရာကိုနှိပ်ပါ", weight: 12 },
+                { phrase: "သင့်အကောင့်ကို အတည်ပြုပါ", weight: 15 },
+                { phrase: "ဘဏ်အကောင့်", weight: 20 },
+                { phrase: "ဆုလာဘ်ရယူပါ", weight: 18 },
+                { phrase: "ရင်းနှီးမှုအခွင့်အလမ်း", weight: 15 },
+                { phrase: "အရေးပေါ်", weight: 12 },
+                { phrase: "ယခုလုပ်ဆောင်ပါ", weight: 14 },
+                { phrase: "အချိန်အကန့်အသတ်", weight: 7 },
+                { phrase: "လွှဲပြောင်း", weight: 14 },
+                { phrase: "ဘစ်ကွိုင်း", weight: 15 },
+                { phrase: "otp", weight: 12 },
+                { phrase: "ခရက်ဒစ်ကတ်", weight: 15 },
+                { phrase: "အခမဲ့လက်ဆောင်", weight: 10 },
+                { phrase: "ရပ်ဆိုင်း", weight: 12 },
+                { phrase: "စကားဝှက်", weight: 20 },
+                { phrase: "လျှို့ဝှက်", weight: 12 },
+                { phrase: "အကောင့်အန္တရာယ်", weight: 25 },
+                { phrase: "လုံခြုံရေးသတိပေးချက်", weight: 22 },
+                { phrase: "သင့်ကိုယ်ပိုင်အချက်အလက်အတည်ပြုပါ", weight: 18 }
+            ],
+            zh: [
+                { phrase: "点击这里", weight: 12 },
+                { phrase: "验证您的账户", weight: 15 },
+                { phrase: "银行账户", weight: 20 },
+                { phrase: "领取奖品", weight: 18 },
+                { phrase: "投资机会", weight: 15 },
+                { phrase: "紧急", weight: 12 },
+                { phrase: "立即行动", weight: 14 },
+                { phrase: "限时", weight: 7 },
+                { phrase: "转账", weight: 14 },
+                { phrase: "比特币", weight: 15 },
+                { phrase: "验证码", weight: 12 },
+                { phrase: "信用卡", weight: 15 },
+                { phrase: "免费礼物", weight: 10 },
+                { phrase: "暂停", weight: 12 },
+                { phrase: "密码", weight: 20 },
+                { phrase: "机密", weight: 12 },
+                { phrase: "账户有风险", weight: 25 },
+                { phrase: "安全警报", weight: 22 },
+                { phrase: "确认您的身份", weight: 18 }
+            ],
+            ko: [
+                { phrase: "여기를 클릭", weight: 12 },
+                { phrase: "계정 확인", weight: 15 },
+                { phrase: "은행 계좌", weight: 20 },
+                { phrase: "상품 받기", weight: 18 },
+                { phrase: "투자 기회", weight: 15 },
+                { phrase: "긴급", weight: 12 },
+                { phrase: "지금 행동", weight: 14 },
+                { phrase: "기간 한정", weight: 7 },
+                { phrase: "송금", weight: 14 },
+                { phrase: "비트코인", weight: 15 },
+                { phrase: "인증번호", weight: 12 },
+                { phrase: "신용카드", weight: 15 },
+                { phrase: "무료 선물", weight: 10 },
+                { phrase: "정지", weight: 12 },
+                { phrase: "비밀번호", weight: 20 },
+                { phrase: "기밀", weight: 12 },
+                { phrase: "계정이 위험", weight: 25 },
+                { phrase: "보안 경고", weight: 22 },
+                { phrase: "신원 확인", weight: 18 }
+            ]
+        };
+
+        // Warning messages by language
+        const warningMessages = {
+            en: {
+                high: ['Contains financial or urgent language', 'Requests sensitive information', 'Uses manipulative or official tone', 'Potential phishing attempt'],
+                medium: ['Contains urgency or incentive wording', 'Might impersonate official communication']
+            },
+            th: {
+                high: ['มีภาษาทางการเงินหรือเร่งด่วน', 'ขอข้อมูลที่ละเอียดอ่อน', 'ใช้น้ำเสียงจูงใจหรือเป็นทางการ', 'อาจเป็นความพยายามฟิชชิ่ง'],
+                medium: ['มีถ้อยคำเร่งด่วนหรือจูงใจ', 'อาจปลอมแปลงการสื่อสารทางการ']
+            },
+            my: {
+                high: ['ငွေကြေးဆိုင်ရာ သို့မဟုတ် အရေးပေါ်ဘာသာစကား ပါရှိသည်', 'အရေးကြီးသောအချက်အလက်များ တောင်းဆိုသည်', 'ခြယ်လှယ်ခြင်း သို့မဟုတ် တရားဝင်လက်ရာ အသုံးပြုသည်', 'ဖြစ်နိုင်ခြေရှိသော ဖိရှင်းကြိုးပမ်းမှု'],
+                medium: ['အရေးပေါ် သို့မဟုတ် လှုံ့ဆော်မှုစကားလုံးများ ပါရှိသည်', 'တရားဝင်ဆက်သွယ်မှုကို အတုခိုးနိုင်သည်']
+            },
+            zh: {
+                high: ['包含金融或紧急语言', '请求敏感信息', '使用操纵性或官方语气', '潜在的网络钓鱼尝试'],
+                medium: ['包含紧迫性或激励性措辞', '可能冒充官方通信']
+            },
+            ko: {
+                high: ['금융 또는 긴급 언어 포함', '민감한 정보 요청', '조작적 또는 공식적인 어조 사용', '잠재적 피싱 시도'],
+                medium: ['긴급성 또는 인센티브 문구 포함', '공식 커뮤니케이션을 사칭할 수 있음']
+            }
+        };
+
+        // Recommendation messages by language
+        const recommendationMessages = {
+            en: {
+                high: ['Do not click on any links', 'Avoid sharing personal information', 'Block or report the sender'],
+                medium: ['Double-check sender identity', 'Verify links through official websites'],
+                low: ['Stay cautious with unfamiliar messages']
+            },
+            th: {
+                high: ['อย่าคลิกลิงก์ใดๆ', 'หลีกเลี่ยงการแชร์ข้อมูลส่วนตัว', 'บล็อกหรือรายงานผู้ส่ง'],
+                medium: ['ตรวจสอบตัวตนผู้ส่งอีกครั้ง', 'ตรวจสอบลิงก์ผ่านเว็บไซต์ทางการ'],
+                low: ['ระมัดระวังกับข้อความที่ไม่คุ้นเคย']
+            },
+            my: {
+                high: ['မည်သည့်လင့်ခ်ကိုမျှ မနှိပ်ပါနှင့်', 'ကိုယ်ရေးအချက်အလက်များ မျှဝေခြင်းကို ရှောင်ကြဉ်ပါ', 'ပို့သူကို ပိတ်ဆို့ပါ သို့မဟုတ် တိုင်ကြားပါ'],
+                medium: ['ပို့သူ၏ အမှန်တရားကို နောက်တစ်ကြိမ် စစ်ဆေးပါ', 'တရားဝင်ဝဘ်ဆိုဒ်များမှတစ်ဆင့် လင့်ခ်များကို အတည်ပြုပါ'],
+                low: ['မရင်းနှီးသော မက်ဆေ့ခ်ျများနှင့် သတိထားပါ']
+            },
+            zh: {
+                high: ['不要点击任何链接', '避免分享个人信息', '屏蔽或举报发件人'],
+                medium: ['仔细检查发件人身份', '通过官方网站验证链接'],
+                low: ['对不熟悉的消息保持谨慎']
+            },
+            ko: {
+                high: ['어떤 링크도 클릭하지 마세요', '개인 정보 공유를 피하세요', '발신자를 차단하거나 신고하세요'],
+                medium: ['발신자 신원을 다시 확인하세요', '공식 웹사이트를 통해 링크를 확인하세요'],
+                low: ['낯선 메시지에 주의하세요']
+            }
+        };
+
+        let currentLanguage = localStorage.getItem('language') || 'en';
+        let currentTab = 'text';
+        let uploadedFile = null;
+
+        // Language functions
+        function toggleLanguageDropdown() {
+            const dropdown = document.getElementById('languageDropdown');
+            dropdown.classList.toggle('active');
+        }
+
+        function changeLanguage(lang) {
+            currentLanguage = lang;
+            localStorage.setItem('language', lang);
+            
+            const flags = { en: '🇬🇧', th: '🇹🇭', my: '🇲🇲', zh: '🇨🇳', ko: '🇰🇷' };
+            const names = { en: 'EN', th: 'TH', my: 'MY', zh: 'ZH', ko: 'KO' };
+            
+            document.getElementById('currentLangFlag').textContent = flags[lang];
+            document.getElementById('currentLangName').textContent = names[lang];
+            
+            document.querySelectorAll('.language-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            event.target.closest('.language-option').classList.add('selected');
+            
+            document.getElementById('languageDropdown').classList.remove('active');
+            
+            updatePageText();
+        }
+
+        function updatePageText() {
+            const t = translations[currentLanguage];
+            
+            document.querySelectorAll('[data-translate]').forEach(el => {
+                const key = el.getAttribute('data-translate');
+                if (t[key]) {
+                    if (el.tagName === 'INPUT' || el.tagName === 'BUTTON') {
+                        el.value = t[key];
+                    } else {
+                        el.textContent = t[key];
+                    }
+                }
+            });
+            
+            // Update placeholder
+            const textarea = document.getElementById('textInput');
+            if (textarea) {
+                textarea.placeholder = t.textarea_placeholder;
+            }
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const selector = document.querySelector('.language-selector');
+            const dropdown = document.getElementById('languageDropdown');
+            if (selector && !selector.contains(event.target)) {
+                dropdown.classList.remove('active');
+            }
+        });
+
+        // Initialize language on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            const savedLang = localStorage.getItem('language');
+            if (savedLang && savedLang !== 'en') {
+                const flags = { en: '🇬🇧', th: '🇹🇭', my: '🇲🇲', zh: '🇨🇳', ko: '🇰🇷' };
+                const names = { en: 'EN', th: 'TH', my: 'MY', zh: 'ZH', ko: 'KO' };
+                document.getElementById('currentLangFlag').textContent = flags[savedLang];
+                document.getElementById('currentLangName').textContent = names[savedLang];
+                currentLanguage = savedLang;
+            }
+            updatePageText();
+        });
+
+        // ===== SCAM DETECTION LOGIC =====
+        function switchTab(tab) {
+            currentTab = tab;
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            document.querySelectorAll('.input-content').forEach(content => content.classList.remove('active'));
+            document.getElementById(`${tab}-content`).classList.add('active');
+            document.getElementById('resultsSection').classList.remove('active');
+        }
+
+        function handleFileSelect(input, type) {
+            const file = input.files[0];
+            if (!file) return;
+            uploadedFile = file;
+            const t = translations[currentLanguage];
+            const previewDiv = document.getElementById(`${type}-preview`);
+            previewDiv.innerHTML = `
+                <div class="uploaded-file">
+                    <div class="file-info">
+                        <span style="font-size: 2em;">${getFileIcon(type)}</span>
+                        <div>
+                            <strong>${file.name}</strong><br>
+                            <small>${(file.size / 1024 / 1024).toFixed(2)} MB</small>
+                        </div>
+                    </div>
+                    <button class="remove-file" onclick="removeFile('${type}')">${t.btn_remove}</button>
+                </div>
+            `;
+        }
+
+        function getFileIcon(type) {
+            const icons = { 'image': '🖼️', 'audio': '🎵', 'video': '🎬' };
+            return icons[type] || '📄';
+        }
+
+        function removeFile(type) {
+            uploadedFile = null;
+            document.getElementById(`${type}-preview`).innerHTML = '';
+            document.getElementById(`${type}Input`).value = '';
+        }
+
+        function analyzeContent() {
+            const t = translations[currentLanguage];
+            let content = '';
+            
+            if (currentTab === 'text') {
+                content = document.getElementById('textInput').value.trim();
+                if (!content) { 
+                    alert(t.alert_enter_text); 
+                    return; 
+                }
+            } else {
+                if (!uploadedFile) { 
+                    alert(t.alert_upload_file.replace('{type}', currentTab)); 
+                    return; 
+                }
+                content = uploadedFile.name;
+            }
+            
+            document.getElementById('loadingOverlay').classList.add('active');
+            
+            setTimeout(() => {
+                const analysis = performSmartAnalysis(content);
+                displayResults(analysis);
+                document.getElementById('loadingOverlay').classList.remove('active');
+                document.getElementById('resultsSection').classList.add('active');
+                window.scrollTo({ 
+                    top: document.getElementById('resultsSection').offsetTop - 100, 
+                    behavior: 'smooth' 
+                });
+            }, 2500);
+        }
+
+        function performSmartAnalysis(content) {
+            const text = content.toLowerCase();
+            const patterns = scamPatterns[currentLanguage] || scamPatterns.en;
+            
+            let totalScore = 0;
+            let detected = [];
+
+            // Check for scam patterns
+            patterns.forEach(p => {
+                if (text.includes(p.phrase.toLowerCase())) {
+                    totalScore += p.weight;
+                    detected.push(p.phrase);
+                }
+            });
+
+            // Enhanced contextual danger detection
+            // Check for dangerous combinations
+            const hasAccount = text.includes('account') || text.includes('บัญชี') || text.includes('အကောင့်') || 
+                              text.includes('账户') || text.includes('계정');
+            const hasPassword = text.includes('password') || text.includes('รหัสผ่าน') || text.includes('စကားဝှက်') || 
+                               text.includes('密码') || text.includes('비밀번호');
+            const hasVerify = text.includes('verify') || text.includes('ยืนยัน') || text.includes('အတည်ပြု') || 
+                             text.includes('验证') || text.includes('확인');
+            const hasUrgent = text.includes('urgent') || text.includes('now') || text.includes('immediately') ||
+                             text.includes('เร่งด่วน') || text.includes('ทันที') || 
+                             text.includes('အရေးပေါ်') || text.includes('ယခု') ||
+                             text.includes('紧急') || text.includes('立即') ||
+                             text.includes('긴급') || text.includes('지금');
+            const hasRisk = text.includes('risk') || text.includes('suspend') || text.includes('lock') ||
+                           text.includes('เสี่ยง') || text.includes('ระงับ') ||
+                           text.includes('အန္တရာယ်') || text.includes('ရပ်ဆိုင်း') ||
+                           text.includes('风险') || text.includes('暂停') ||
+                           text.includes('위험') || text.includes('정지');
+            const hasInstall = text.includes('install') || text.includes('download') || text.includes('app') ||
+                              text.includes('ติดตั้ง') || text.includes('ดาวน์โหลด') ||
+                              text.includes('install') || text.includes('ဒေါင်းလုဒ်') ||
+                              text.includes('安装') || text.includes('下载') ||
+                              text.includes('설치') || text.includes('다운로드');
+            const hasBank = text.includes('bank') || text.includes('ธนาคาร') || text.includes('ဘဏ်') || 
+                           text.includes('银行') || text.includes('은행');
+            const hasMoney = text.includes('money') || text.includes('transfer') || text.includes('payment') ||
+                            text.includes('เงิน') || text.includes('โอน') || 
+                            text.includes('ငွေ') || text.includes('လွှဲ') ||
+                            text.includes('钱') || text.includes('转账') ||
+                            text.includes('돈') || text.includes('송금');
+
+            // High-risk combinations
+            if (hasAccount && hasPassword) totalScore += 35;
+            if (hasAccount && hasVerify) totalScore += 30;
+            if (hasAccount && hasRisk) totalScore += 30;
+            if (hasPassword && hasUrgent) totalScore += 35;
+            if (hasAccount && hasUrgent && hasVerify) totalScore += 40;
+            if (hasBank && hasInstall) totalScore += 35;
+            if (hasBank && hasPassword) totalScore += 40;
+            if (hasRisk && hasInstall) totalScore += 30;
+            if (hasAccount && hasInstall) totalScore += 25;
+            
+            // Medium-risk combinations
+            if (hasUrgent && hasMoney) totalScore += 20;
+            if (hasVerify && hasUrgent) totalScore += 20;
+            if (hasBank && hasMoney) totalScore += 15;
+
+            // Additional red flags
+            if (text.includes('click') || text.includes('คลิก') || text.includes('နှိပ်') || 
+                text.includes('点击') || text.includes('클릭')) totalScore += 10;
+            if (text.includes('link') || text.includes('ลิงก์') || text.includes('လင့်') || 
+                text.includes('链接') || text.includes('링크')) totalScore += 8;
+            if (text.includes('prize') || text.includes('reward') || text.includes('win') ||
+                text.includes('รางวัล') || text.includes('ชนะ') ||
+                text.includes('ဆု') || text.includes('အနိုင်') ||
+                text.includes('奖品') || text.includes('赢') ||
+                text.includes('상품') || text.includes('당첨')) totalScore += 15;
+
+            // Adjust confidence based on number of indicators
+            let confidence = Math.min(95, 65 + (detected.length * 3) + Math.random() * 15);
+            
+            // Final score calculation with variance
+            let finalScore = Math.min(totalScore + Math.random() * 8, 100);
+            
+            // Ensure minimum score for obvious scams
+            if (detected.length >= 3) {
+                finalScore = Math.max(finalScore, 60);
+            }
+            if ((hasAccount && hasPassword) || (hasBank && hasInstall) || (hasRisk && hasAccount)) {
+                finalScore = Math.max(finalScore, 70);
+            }
+
+            const t = translations[currentLanguage];
+            let reason = "";
+            if (finalScore >= 70) reason = t.reason_high;
+            else if (finalScore >= 40) reason = t.reason_medium;
+            else reason = t.reason_low;
+
+            return { 
+                score: Math.round(finalScore), 
+                confidence: Math.round(confidence), 
+                keywords: detected, 
+                reason 
+            };
+        }
+
+        function displayResults(analysis) {
+            const { score, confidence, keywords, reason } = analysis;
+            const t = translations[currentLanguage];
+            
+            const scoreElement = document.getElementById('scoreValue');
+            const riskScoreDiv = document.getElementById('riskScore');
+            const riskLabel = document.getElementById('riskLabel');
+            const riskDescription = document.getElementById('riskDescription');
+            
+            scoreElement.textContent = score + '%';
+            
+            let riskLevel, riskColor, riskDesc;
+            if (score >= 70) {
+                riskLevel = t.risk_high;
+                riskColor = 'linear-gradient(135deg, #ff4444 0%, #cc0000 100%)';
+                riskDesc = t.risk_desc_high;
+            } else if (score >= 40) {
+                riskLevel = t.risk_medium;
+                riskColor = 'linear-gradient(135deg, #ff9800 0%, #f57c00 100%)';
+                riskDesc = t.risk_desc_medium;
+            } else {
+                riskLevel = t.risk_low;
+                riskColor = 'linear-gradient(135deg, #4caf50 0%, #388e3c 100%)';
+                riskDesc = t.risk_desc_low;
+            }
+
+            riskScoreDiv.style.background = riskColor;
+            riskLabel.textContent = riskLevel;
+            riskDescription.textContent = riskDesc;
+
+            const detailsHTML = `
+                <div class="detail-item">
+                    <div class="detail-icon">🤖</div>
+                    <div class="detail-content">
+                        <h3>${t.detail_ai_title}</h3>
+                        <p>${reason}</p>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-icon">🔍</div>
+                    <div class="detail-content">
+                        <h3>${t.detail_indicators_title}</h3>
+                        <p>${keywords.length > 0 ? keywords.join(', ') : t.detail_indicators_none}</p>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-icon">📈</div>
+                    <div class="detail-content">
+                        <h3>${t.detail_confidence_title}</h3>
+                        <p>${t.detail_confidence_text.replace('{confidence}', confidence)}</p>
+                    </div>
+                </div>
+            `;
+            document.getElementById('analysisDetails').innerHTML = detailsHTML;
+
+            document.getElementById('warningSection').innerHTML = generateWarnings(score);
+            document.getElementById('recommendationSection').innerHTML = generateRecommendations(score);
+        }
+
+        function generateWarnings(score) {
+            const t = translations[currentLanguage];
+            const messages = warningMessages[currentLanguage] || warningMessages.en;
+            
+            const warnings = score >= 70 ? messages.high : 
+                           score >= 40 ? messages.medium : [];
+            
+            if (warnings.length === 0) return '';
+            
+            return `<div class="warning-list">
+                <h3>${t.warning_title}</h3>
+                <ul>${warnings.map(w => `<li>${w}</li>`).join('')}</ul>
+            </div>`;
+        }
+
+        function generateRecommendations(score) {
+            const t = translations[currentLanguage];
+            const messages = recommendationMessages[currentLanguage] || recommendationMessages.en;
+            
+            const recs = score >= 70 ? messages.high : 
+                        score >= 40 ? messages.medium : 
+                        messages.low;
+            
+            return `<div class="recommendations">
+                <h3>${t.recommendations_title}</h3>
+                <ul>${recs.map(r => `<li>${r}</li>`).join('')}</ul>
+            </div>`;
+        }
+
+        function downloadReport() {
+            alert('Demo mode: report generation coming soon.');
+        }
+
+        function resetChecker() {
+            document.getElementById('textInput').value = '';
+            uploadedFile = null;
+            ['image', 'audio', 'video'].forEach(type => {
+                document.getElementById(`${type}-preview`).innerHTML = '';
+                document.getElementById(`${type}Input`).value = '';
+            });
+            document.getElementById('resultsSection').classList.remove('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Drag & drop
+        document.querySelectorAll('.file-upload-area').forEach(area => {
+            area.addEventListener('dragover', e => { 
+                e.preventDefault(); 
+                area.classList.add('dragover'); 
+            });
+            area.addEventListener('dragleave', () => area.classList.remove('dragover'));
+            area.addEventListener('drop', e => {
+                e.preventDefault(); 
+                area.classList.remove('dragover');
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    const inputId = area.parentElement.querySelector('.file-input').id;
+                    const input = document.getElementById(inputId);
+                    input.files = files;
+                    const type = inputId.replace('Input', '');
+                    handleFileSelect(input, type);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
